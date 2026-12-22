@@ -80,7 +80,7 @@ Open **Preferences** with the gear button in the header, with Ctrl+, in the desk
 
 ![The Preferences window open on its Theme section, with the theme, contrast, accent colour and the eight palettes, over the app](../screenshots/preferences.webp)
 
-Preferences is a window you can move and resize inside the app. Its sections, in order, are Appearance, Theme, Fonts, Requests, Language, AI, Privacy and Data. Pick one on the left; Preferences opens on Appearance the first time and on the last section you used after that. Run requests, Collection settings, Network, Mock server, Capture, Cookies, Environments, Load test, Scan and Import, Export and Share are windows of the same kind.
+Preferences is a window you can move and resize inside the app. Its sections, in order, are Appearance, Theme, Fonts, Requests, Language, AI, Privacy, Updates and Data. Updates only appears in the desktop app, when the app can update itself. Pick one on the left; Preferences opens on Appearance the first time and on the last section you used after that. Run requests, Collection settings, Network, Mock server, Capture, Cookies, Environments, Load test, Scan and Import, Export and Share are windows of the same kind.
 
 ![Resizing the sidebar by dragging its edge, hiding and showing it from the header, then moving and resizing the Preferences window and trying a palette](../screenshots/window-tour.webp)
 
@@ -94,29 +94,37 @@ Preferences is a window you can move and resize inside the app. Its sections, in
 
 | Section | Setting | Options | Default |
 | --- | --- | --- | --- |
-| Appearance | **Text size** | 90%, 100%, 110%, 125% | 100% |
 | Appearance | **Interface** | **Basic**, **Full** | **Full**, and **Basic** on a new profile with no data |
 | Appearance | **Density** | **Comfortable**, **Compact** | **Comfortable** |
 | Appearance | **Response panel** | **Below**, **Right** | **Below** |
+| Appearance | **Open tabs** | **Tab bar**, **Sidebar** | **Tab bar** |
+| Appearance | **Sidebar tabs** | A list you can switch on and off and reorder; at least one stays on | All five shown: Collections, History, Flows, Specs, Search |
 | Theme | **Theme** | **System**, **Light**, **Dark** | **System** |
 | Theme | **Contrast** | **System**, **Standard**, **More** | **System** |
 | Theme | **Accent colour** | **Cyan**, **Blue**, **Violet**, **Pink**, **Graphite** or a custom colour | **Cyan** |
 | Theme | **Palette** | **Default**, **Neutral**, **Slate**, **Paper**, **Moss**, **Dusk**, **Ocean**, **Ink** | **Default** |
 | Theme | **Custom colours** | A background and a text colour for each part of the window, for light and for dark | None |
 | Theme | **Method colours** | A text colour and an optional background for each request method, for light and for dark | None |
+| Fonts | **Text size** | 90%, 100%, 110%, 125% | 100% |
 | Fonts | **Interface font** | The name of a font installed on this device | Empty, which uses the default |
 | Fonts | **Code font** | The name of a font installed on this device | Empty, which uses the default |
 | Fonts | **Editor font size** | A whole number of pixels from 10 to 24 | 12 |
 | Fonts | **Wrap long lines** | On or off | On |
 | Fonts | **Editor keys** | **Default**, **Vim**; see [Vim keys in the code editors](#vim-keys-in-the-code-editors) | **Default** |
+| Requests | **Your name on notes** | Text; empty shows notes as Unknown, see the [Notes tab](requests-and-responses.md#notes) | Empty |
 | Requests | **Default timeout** | A whole number of seconds from 0 to 3600 | 0 |
 | Requests | **No timeout** | On or off | Off |
 | Requests | **Requests kept in history** | A whole number from 10 to 1000 | 50 |
 | Requests | **Calls kept per request** | A whole number from 1 to 10000 | 500 |
+| Requests | **Keep responses in history, to open them again from the response panel** | On or off, see [Earlier responses](requests-and-responses.md#earlier-responses-and-comparing) | On |
+| Requests | **Responses kept per request** | A whole number from 1 to 100, see [Earlier responses](requests-and-responses.md#earlier-responses-and-comparing) | 10 |
+| Requests | **Largest body kept** | A whole number of megabytes from 1 to 50, see [Earlier responses](requests-and-responses.md#earlier-responses-and-comparing) | 2 |
 | Requests | **Ask before discarding unsaved changes when closing a tab** | On or off | On |
 | Language | **Language** | **Same as the system**, **English** and every language that is listed | **Same as the system** |
 | AI | **AI** | Consent, on or off, provider, base URL, API key and model; see [AI features](ai.md) | Off |
 
+- **Open tabs** puts the open tabs in a tab bar above the request, the default, or in the sidebar. **Sidebar** hides the tab bar and lists the open tabs in the sidebar, which suits small screens.
+- **Sidebar tabs** chooses which tabs the sidebar shows and in what order. Right-click the tabs in the sidebar to show or hide them there. At least one stays on. The Basic interface shows only Collections and History.
 - **Default timeout** applies to requests that set no timeout of their own. 0 uses the built-in limit of 30 seconds. See [Settings](requests-and-responses.md#settings) for request settings.
 - **No timeout** makes every request that sets no timeout of its own wait until the server answers, and greys out **Default timeout**. A request's own timeout, or its own **No timeout**, still wins. In the web app it works with a [local relay](cli.md#local-relay-for-the-web-app) and not with the hosted relay, which ends every request after 30 seconds; with the hosted relay the box is disabled and says so.
 - **Requests kept in history** and **Calls kept per request** limit the [History](requests-and-responses.md#history) tab and the [calls](requests-and-responses.md#calls) of each entry. A lower value applies at the next send.
