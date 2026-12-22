@@ -1,6 +1,6 @@
 # Development
 
-Requirements: Go 1.26 or newer, Node.js 22 or newer, and the [Wails CLI](https://wails.io/docs/gettingstarted/installation) v2.17.
+Requirements: Go 1.26 or newer, Node.js 22 or newer, and the [Wails CLI](https://wails.io/docs/gettingstarted/installation) v2.17. On Linux the desktop commands also need the GTK and WebKitGTK development packages (`libgtk-3-dev` and `libwebkit2gtk-4.1-dev` on Debian and Ubuntu).
 
 ```bash
 git clone https://github.com/kunalgoesbyken/gostman.git
@@ -23,12 +23,15 @@ go run ./cmd/local            # request proxy on :8787, from the repository root
 ```bash
 cd gostman-gui/frontend
 npm install
-npm run dev:web               # http://localhost:3000
+npm run dev:web               # http://localhost:5173
 ```
+
+`gostman-gui/main.go` embeds `frontend/dist`, which is ignored by Git. Run `npm run build` in `gostman-gui/frontend` once before any Go command in `gostman-gui` (otherwise the build stops with `pattern all:frontend/dist: no matching files found`). On Linux, Go commands in `gostman-gui` take `-tags webkit2_41`.
 
 Production builds:
 
 ```bash
+cd gostman-gui/frontend && npm run build     # desktop frontend in dist/ (needed first)
 cd gostman-gui && wails build                 # desktop binary in build/bin
 cd gostman-gui/frontend && npm run build:web  # static site in dist-web
 ```
@@ -36,15 +39,29 @@ cd gostman-gui/frontend && npm run build:web  # static site in dist-web
 Checks run by CI:
 
 ```bash
-go build ./... && go vet ./...                           # repository root
-cd gostman-gui && go build ./... && go vet ./...
-cd gostman-gui/frontend && npm run lint && npm run i18n:check && npm run build && npm run build:web
-go generate ./locales ./workspace && git diff --exit-code -- locales workspace/request_defaults.json     # repository root
+# repository root
+go build ./... && go vet ./...
+test -z "$(git ls-files '*.go' | xargs gofmt -l)"
+go mod tidy -diff
+bash .github/scripts/cli-smoke.sh
+go generate ./locales ./workspace && git diff --exit-code -- locales workspace/request_defaults.json
+go run .github/scripts/wailsbindings.go gostman-gui gostman-gui/frontend/wailsjs/go/main
+
+# gostman-gui (run npm run build in gostman-gui/frontend first; add -tags webkit2_41 on Linux)
+(cd gostman-gui && go mod tidy -diff && go build ./... && go vet ./...)
+
+# gostman-gui/frontend
+npm run build:cli && git diff --exit-code -- ../../runner/sandbox/bundle.js
+npm run lint && npm run i18n:check && npm run catalog:check && npm run build && npm run build:web
 ```
+
+CI also runs `govulncheck` on both modules and `go vet` on Windows. `.github/workflows/ci.yml` is the full list.
 
 ## Tests and pull requests
 
 The repository keeps no test files, tracked or not. Write the tests you run in a scratch folder or module outside the checkout (a Go module with `replace github.com/kunalgoesbyken/gostman => <path to your checkout>` works), and describe in the pull request what you ran and what it showed. A test file added to a pull request is dropped when it is merged.
+
+A change users can see gets a line under `## [Unreleased]` in `CHANGELOG.md` and an update to the matching page in `docs/`.
 
 A pull request from a fork gets a comment from the Vercel bot asking for authorization to deploy a preview. You can ignore it; the maintainer checks previews separately.
 
