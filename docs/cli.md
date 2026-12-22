@@ -269,6 +269,19 @@ Keys in the Git tab:
 | `P` | Push |
 | `b` | Show the branches |
 | `r` | Refresh the list |
+| `ctrl+d`, `ctrl+u` | Scroll the diff half a page down or up |
+| `pgdn`, `pgup` | Scroll the diff a full page down or up |
+
+Inside the branch list (`b`):
+
+| Key | Action |
+| --- | --- |
+| `j`, `k` or `down`, `up` | Move through the branches |
+| `enter` | Switch to the selected branch |
+| `n` | Start a new branch: type a name, then `enter` creates it and switches to it, or `esc` cancels |
+| `esc` | Go back to the changed files |
+
+In the commit prompt (`c`), `enter` commits the staged changes with the message you typed and `esc` cancels. In the discard prompt (`d`), `y` discards the changes of the file and `n` or `esc` cancels.
 
 ![The Git tab of gostman tui with one changed request file and its URL change shown beside it](../screenshots/term-tui-git.webp)
 
