@@ -800,7 +800,11 @@ func route(arguments []string, stdout, stderr *os.File) int {
 		}
 		return exitPassed
 	case "help", "--help", "-h":
-		fmt.Fprint(stdout, helpFor(strings.Join(arguments[1:min(len(arguments), 2)], "")))
+		name := strings.Join(arguments[1:min(len(arguments), 2)], "")
+		if name != "" && !strings.HasPrefix(name, "-") && !hasUsageLine(name) {
+			return misuse(stderr, fmt.Sprintf("unknown command %q", name))
+		}
+		fmt.Fprint(stdout, helpFor(name))
 		return exitPassed
 	default:
 		return misuse(stderr, fmt.Sprintf("unknown command %q", arguments[0]))

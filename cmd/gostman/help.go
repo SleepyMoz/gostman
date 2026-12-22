@@ -39,6 +39,10 @@ func usageLinesOf(lines []string, command string) []string {
 	return kept
 }
 
+func hasUsageLine(command string) bool {
+	return len(usageLinesOf(strings.Split(usage, "\n"), command)) > 1
+}
+
 func helpFor(command string) string {
 	if !isHeading(command) {
 		return usage
