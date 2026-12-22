@@ -192,7 +192,7 @@ A folder workspace is meant to be committed.
 
 ## Web version
 
-[gostman.com/web](https://gostman.com/web) runs the same interface in the browser and installs as an app that works offline. Browsers cannot call arbitrary APIs directly, so requests, including any token in them, go through a small proxy. Its code is open source in [`api/proxy.go`](api/proxy.go) and does not store requests or responses; this repository cannot speak for the logs of the host it runs on. To keep tokens off a server you do not run, start `gostman relay` on your computer and choose it under **Preferences**, **Privacy**, or use the desktop app. Data stays in the browser's IndexedDB.
+[gostman.com/web](https://gostman.com/web) runs the same interface in the browser and installs as an app that works offline. Browsers cannot call arbitrary APIs directly, so requests, including any token in them, go through a small proxy. Its code is open source in [`api/proxy.go`](api/proxy.go) and does not store requests or responses; this repository cannot speak for the logs of the host it runs on. To keep tokens off a server you do not run, start `gostman relay` on your computer and choose it under **Preferences**, **Privacy**, or use the desktop app. To run the web app and its proxy on your own server, see [Self-hosting the web app](docs/self-hosting.md). Data stays in the browser's IndexedDB.
 
 <details>
 <summary>How the web app differs from the desktop app</summary>
@@ -215,7 +215,7 @@ The pages below are also published at [gostman.com/docs](https://gostman.com/doc
 - **Automation:** [Running, load testing and scanning](docs/runner-load-and-scan.md) · [Gostman in CI](docs/ci.md) · [Command line](docs/cli.md) · [Terminal UI](docs/cli.md#gostman-tui)
 - **Collections:** [Collections, tabs and Git](docs/collections-and-git.md) · [Folder settings](docs/folder-settings.md) · [Mock server and capture](docs/workspaces-and-mock.md) · [Import, export and OpenAPI](docs/import-export-and-specs.md) · [Sharing and docs](docs/sharing-and-docs.md)
 - **Agents and AI:** [Use from a coding agent](docs/agents.md) · [VS Code extension](docs/vscode.md) · [AI features](docs/ai.md)
-- **Start:** [Getting started](docs/getting-started.md) · [Preferences and shortcuts](docs/preferences-and-shortcuts.md)
+- **Start:** [Getting started](docs/getting-started.md) · [Self-hosting the web app](docs/self-hosting.md) · [Preferences and shortcuts](docs/preferences-and-shortcuts.md) · [Accessibility](docs/accessibility.md) · [About the project](docs/project.md)
 
 By task, on gostman.com: [test an API online](https://gostman.com/online-api-tester), [gRPC client](https://gostman.com/grpc-client), [WebSocket client](https://gostman.com/websocket-client), [GraphQL client](https://gostman.com/graphql-client), [MCP server testing](https://gostman.com/mcp-client), [API tests in CI](https://gostman.com/api-tests-in-ci), [an API client for the terminal](https://gostman.com/api-client-cli), [a Posting alternative](https://gostman.com/posting-alternative) and [an API client your coding agent can use](https://gostman.com/api-client-mcp-server).
 
