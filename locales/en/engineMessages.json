@@ -12,6 +12,7 @@
     "dial": "Could not connect to {{host}}. Check that the server is running and that the host and port are right.",
     "dialServer": "Could not connect to the server. Check that the server is running and that the host and port are right.",
     "plainHttp": "The server at {{host}} answers in plain HTTP, not TLS. Try http:// instead of https://.",
+    "closed": "The server closed the connection without answering. It may have crashed on this request, or something in between (a proxy or load balancer) dropped it. Check the server log, and that the address uses the right scheme and port.",
     "hostNotFoundRelayed": "The host {{host}} could not be found. Check the address for typos. The relay looks names up from its own network, so a name that only your network knows will not resolve.",
     "certificateExpiredRelayed": "The server's certificate has expired or is not valid yet. Renew the certificate, or turn off Verify TLS certificates for this request."
   },

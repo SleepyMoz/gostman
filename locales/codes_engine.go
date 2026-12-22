@@ -96,6 +96,7 @@ const (
 	EngineMcpEncodeFailed                  Code = "engineMessages.mcp.encodeFailed"
 	EngineNetworkCertificateExpired        Code = "engineMessages.network.certificateExpired"
 	EngineNetworkCertificateExpiredRelayed Code = "engineMessages.network.certificateExpiredRelayed"
+	EngineNetworkClosed                    Code = "engineMessages.network.closed"
 	EngineNetworkDial                      Code = "engineMessages.network.dial"
 	EngineNetworkDialServer                Code = "engineMessages.network.dialServer"
 	EngineNetworkHandshake                 Code = "engineMessages.network.handshake"

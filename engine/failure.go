@@ -4,8 +4,10 @@ import (
 	"crypto/tls"
 	"crypto/x509"
 	"errors"
+	"io"
 	"net"
 	"net/url"
+	"syscall"
 
 	"github.com/kunalgoesbyken/gostman/locales"
 )
@@ -51,8 +53,19 @@ func networkHint(err error) *locales.Message {
 		return plainHTTPHint(err)
 	case errors.As(err, &dial) && dial.Op == "dial":
 		return dialHint(err, dial)
+	case connectionClosed(err):
+		return hint(locales.EngineNetworkClosed, nil)
 	}
 	return nil
+}
+
+func connectionClosed(err error) bool {
+	if errors.Is(err, io.EOF) || errors.Is(err, io.ErrUnexpectedEOF) || errors.Is(err, syscall.ECONNRESET) {
+		return true
+	}
+	// Windows reports a connection reset by the peer as WSAECONNRESET (10054).
+	var errno syscall.Errno
+	return errors.As(err, &errno) && errno == 10054
 }
 
 func hint(code locales.Code, params locales.Params) *locales.Message {
