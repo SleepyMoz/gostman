@@ -40,6 +40,8 @@ export function createRequest(source, resolve) {
     setBody: (body) => { request.body = body },
     getTimeout: () => request.timeout,
     setTimeout: (milliseconds) => { request.timeout = Number(milliseconds) },
+    getTags: () => [...(request.tags || [])],
+    getAuthMode: () => request.authMode,
   })
 }
 

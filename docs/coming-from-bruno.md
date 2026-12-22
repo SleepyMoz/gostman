@@ -126,7 +126,7 @@ A name your script declares that Gostman scripts have and Bruno's do not, such a
 Calls with no equivalent are kept as written and listed in the summary with their line, so you can rewrite them before running:
 
 - `bru.cwd`, `bru.getCollectionName`, `bru.getSecretVar`, the OAuth 2.0 credential calls, `bru.getTestResults` and `bru.getAssertionResults`.
-- `req.setMaxRedirects`, `req.onFail`, `req.getAuthMode`, `req.getTags`, `req.getPathParams`, `req.getExecutionMode` and `req.disableParsingResponseJson`.
+- `req.setMaxRedirects`, `req.onFail`, `req.getPathParams`, `req.getExecutionMode` and `req.disableParsingResponseJson`.
 - `require` of anything other than the bundled `lodash`, `crypto-js`, `uuid`, `moment`, `dayjs`, `ajv` and `chai`. In a trusted folder on the desktop, `./` and `../` files inside the folder also load.
 
 Values set with `bru.setVar`, `bru.setEnvVar` without `persist`, and post-response variables, are session values: they stay in memory and are never written to an environment or its file, so a token a login request sets is not committed to Git. Only `bru.setEnvVar` with `{ persist: true }` saves the value into the active environment, in a folder workspace into its YAML file.

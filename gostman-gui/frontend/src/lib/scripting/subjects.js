@@ -23,6 +23,7 @@ const sentHeaders = (request, layers) => (
 const scriptBody = (request) => (request.bodyType === BODY_JSON ? parseJSON(request.body, request.body) : request.body)
 
 export function requestSubject(request, layers = []) {
+  const authType = request.auth?.type || ''
   return {
     name: request.name,
     method: request.method,
@@ -32,6 +33,8 @@ export function requestSubject(request, layers = []) {
     rawBody: request.body,
     bodyType: request.bodyType,
     timeout: request.options?.timeoutMs ?? 0,
+    tags: [...(request.tags || [])],
+    authMode: authType === '' ? 'none' : authType,
   }
 }
 

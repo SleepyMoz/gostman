@@ -31,7 +31,8 @@ var brunoDialect = &dialect{
 		requestReceiver: {
 			fields: setOf("method", "url", "headers", "body", "name", "timeout", "headerList"),
 			methods: setOf("getName", "getUrl", "setUrl", "getHost", "getPath", "getQueryString", "getMethod", "setMethod",
-				"getHeaders", "setHeaders", "getHeader", "setHeader", "deleteHeader", "deleteHeaders", "getBody", "setBody", "getTimeout", "setTimeout"),
+				"getHeaders", "setHeaders", "getHeader", "setHeader", "deleteHeader", "deleteHeaders", "getBody", "setBody", "getTimeout", "setTimeout",
+				"getTags", "getAuthMode"),
 		},
 		responseRoot: {
 			fields:   setOf("status", "statusText", "headers", "body", "responseTime", "size", "url", "headerList"),
