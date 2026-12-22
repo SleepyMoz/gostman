@@ -69,8 +69,8 @@
     "progressSkipped": "スキップ {{count}}",
     "socketSkipped": "WebSocketリクエストは実行の対象外です。",
     "coverageTitle": "OpenAPIカバレッジ",
-    "coverageOperations": "{{total}}件中{{covered}}件のオペレーション（{{percent}}%）",
-    "coverageResponses": "ドキュメント化された{{total}}件中{{covered}}件のレスポンス（{{percent}}%）",
+    "coverageOperations_other": "{{count}}件中{{covered}}件のオペレーション（{{percent}}%）",
+    "coverageResponses_other": "ドキュメント化された{{count}}件中{{covered}}件のレスポンス（{{percent}}%）",
     "coverageNotCalled": "未呼び出し",
     "coverageMissing": "レスポンスなし：{{codes}}",
     "coverageUndocumented": "ドキュメントにないステータス：{{codes}}"

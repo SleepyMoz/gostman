@@ -37,7 +37,8 @@
     "failedChecks": "Vérifications échouées",
     "chartPassRate": "Taux de réussite (10 dernières exécutions)",
     "chartDuration": "Durée p95 des requêtes",
-    "chartLabel": "Taux de réussite et durée p95 sur les {{count}} dernières exécutions",
+    "chartLabel_one": "Taux de réussite et durée p95 sur la dernière exécution",
+    "chartLabel_other": "Taux de réussite et durée p95 sur les {{count}} dernières exécutions",
     "form": {
       "name": "Nom",
       "namePlaceholder": "Paiement, toutes les 5 minutes",
@@ -80,7 +81,8 @@
     },
     "notifyTitleFailed": "{{name}} a échoué",
     "notifyTitleRecovered": "{{name}} réussit de nouveau",
-    "notifyBody": "{{failed}} requêtes sur {{requests}} ont échoué.",
+    "notifyBody_one": "{{failed}} requête sur {{count}} a échoué.",
+    "notifyBody_other": "{{failed}} requêtes sur {{count}} ont échoué.",
     "saveFailed": "Le moniteur n’a pas pu être enregistré.",
     "runFailed": "Le moniteur n’a pas pu s’exécuter."
   }

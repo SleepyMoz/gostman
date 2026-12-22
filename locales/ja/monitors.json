@@ -35,7 +35,7 @@
     "failedChecks": "失敗したチェック",
     "chartPassRate": "成功率（直近10回の実行）",
     "chartDuration": "リクエスト所要時間のp95",
-    "chartLabel": "直近{{count}}回の実行における成功率とp95の所要時間",
+    "chartLabel_other": "直近{{count}}回の実行における成功率とp95の所要時間",
     "form": {
       "name": "名前",
       "namePlaceholder": "Checkout、5分ごと",
@@ -78,7 +78,7 @@
     },
     "notifyTitleFailed": "{{name}}が失敗しました",
     "notifyTitleRecovered": "{{name}}が再び成功しました",
-    "notifyBody": "{{requests}}件中{{failed}}件のリクエストが失敗しました。",
+    "notifyBody_other": "{{count}}件中{{failed}}件のリクエストが失敗しました。",
     "saveFailed": "モニターを保存できませんでした。",
     "runFailed": "モニターを実行できませんでした。"
   }

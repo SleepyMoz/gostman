@@ -4,7 +4,7 @@ import { messages } from '../i18n/core'
 const text = messages('response', english, (t) => ({
   response: {
     matchPosition: (index, count, capped) => t(capped ? 'response.matchPositionCapped' : 'response.matchPosition', { position: index + 1, count }),
-    checksPassed: (passed, total) => t('response.checksPassed', { passed, total }),
+    checksPassed: (passed, total) => t('response.checksPassed', { passed, total, count: total }),
   },
 }))
 

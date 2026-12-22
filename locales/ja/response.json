@@ -80,7 +80,7 @@
       "tooLarge": "このボディは{{size}}です。Gostmanがデコードできるのは{{limit}}までなので、Hexを使うか、ファイルに保存してください。"
     },
     "bodyView": "ボディの表示",
-    "checksPassed": "{{total}}件中{{passed}}件のチェックに成功",
+    "checksPassed_other": "{{count}}件中{{passed}}件のチェックに成功",
     "history": {
       "menu": "過去のレスポンス",
       "latest": "最新のレスポンス",

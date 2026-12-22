@@ -37,7 +37,8 @@
     "failedChecks": "Pruebas fallidas",
     "chartPassRate": "Tasa de éxito (últimas 10 ejecuciones)",
     "chartDuration": "Duración p95 de las solicitudes",
-    "chartLabel": "Tasa de éxito y duración p95 en las últimas {{count}} ejecuciones",
+    "chartLabel_one": "Tasa de éxito y duración p95 de la última ejecución",
+    "chartLabel_other": "Tasa de éxito y duración p95 en las últimas {{count}} ejecuciones",
     "form": {
       "name": "Nombre",
       "namePlaceholder": "Pago, cada 5 minutos",
@@ -80,7 +81,8 @@
     },
     "notifyTitleFailed": "{{name}} falló",
     "notifyTitleRecovered": "{{name}} vuelve a pasar",
-    "notifyBody": "Fallaron {{failed}} de {{requests}} solicitudes.",
+    "notifyBody_one": "Falló {{failed}} de {{count}} solicitud.",
+    "notifyBody_other": "Fallaron {{failed}} de {{count}} solicitudes.",
     "saveFailed": "No se pudo guardar el monitor.",
     "runFailed": "No se pudo ejecutar el monitor."
   }

@@ -116,7 +116,8 @@
       "text": "Text"
     },
     "viewAsFailed": "This body could not be read as {{type}}, so it is shown as plain text.",
-    "checksPassed": "{{passed}} of {{total}} checks passed",
+    "checksPassed_one": "{{passed}} of {{count}} check passed",
+    "checksPassed_other": "{{passed}} of {{count}} checks passed",
     "history": {
       "menu": "Earlier responses",
       "menuCount_one": "{{count}} earlier response",

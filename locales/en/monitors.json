@@ -36,7 +36,8 @@
     "failedChecks": "Failed checks",
     "chartPassRate": "Pass rate (last 10 runs)",
     "chartDuration": "p95 request duration",
-    "chartLabel": "Pass rate and p95 duration over the last {{count}} runs",
+    "chartLabel_one": "Pass rate and p95 duration of the last run",
+    "chartLabel_other": "Pass rate and p95 duration over the last {{count}} runs",
     "form": {
       "name": "Name",
       "namePlaceholder": "Checkout, every 5 minutes",
@@ -79,7 +80,8 @@
     },
     "notifyTitleFailed": "{{name}} failed",
     "notifyTitleRecovered": "{{name}} passes again",
-    "notifyBody": "{{failed}} of {{requests}} requests failed.",
+    "notifyBody_one": "{{failed}} of {{count}} request failed.",
+    "notifyBody_other": "{{failed}} of {{count}} requests failed.",
     "saveFailed": "The monitor could not be saved.",
     "runFailed": "The monitor could not run."
   }

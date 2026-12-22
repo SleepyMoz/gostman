@@ -169,7 +169,7 @@ export function createMonitorActions(backend, { execute }) {
     const title = event === EVENT_FAILED ? MONITORS_TEXT.notifyTitleFailed(record.target || monitor.name) : MONITORS_TEXT.notifyTitleRecovered(record.target || monitor.name)
     if (monitor.hasWebhook && history.webhook) await history.webhook.notify(monitor.id, noticeFor(record, event))
     if (monitor.browserNotify && typeof Notification !== 'undefined' && Notification.permission === 'granted') {
-      new Notification(title, { body: MONITORS_TEXT.notifyBody({ failed: record.summary.failed, requests: record.summary.requests }) })
+      new Notification(title, { body: MONITORS_TEXT.notifyBody({ failed: record.summary.failed, count: record.summary.requests }) })
     }
   }
 

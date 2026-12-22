@@ -264,8 +264,8 @@ function CoverageSection({ coverage }) {
     <details className="border-b border-border">
       <summary className={`flex min-h-9 cursor-pointer flex-wrap items-center gap-x-3 px-4 py-1 text-xs ${HOVER_FILL}`}>
         <span className="font-medium text-foreground">{RUNNER_TEXT.coverageTitle}</span>
-        <span className="text-muted-foreground">{RUNNER_TEXT.coverageOperations({ covered: coverage.operations.covered, total: coverage.operations.total, percent: coverage.operations.percent })}</span>
-        <span className="text-muted-foreground">{RUNNER_TEXT.coverageResponses({ covered: coverage.responses.covered, total: coverage.responses.total, percent: coverage.responses.percent })}</span>
+        <span className="text-muted-foreground">{RUNNER_TEXT.coverageOperations({ covered: coverage.operations.covered, total: coverage.operations.total, percent: coverage.operations.percent, count: coverage.operations.total })}</span>
+        <span className="text-muted-foreground">{RUNNER_TEXT.coverageResponses({ covered: coverage.responses.covered, total: coverage.responses.total, percent: coverage.responses.percent, count: coverage.responses.total })}</span>
       </summary>
       <ul className="pb-1.5">
         {coverage.items.map((item) => (

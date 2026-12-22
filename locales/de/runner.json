@@ -75,8 +75,10 @@
     "progressSkipped": "{{count}} übersprungen",
     "socketSkipped": "WebSocket-Anfragen sind nicht Teil eines Durchlaufs.",
     "coverageTitle": "OpenAPI-Abdeckung",
-    "coverageOperations": "{{covered}} von {{total}} Operationen ({{percent}} %)",
-    "coverageResponses": "{{covered}} von {{total}} dokumentierten Antworten ({{percent}} %)",
+    "coverageOperations_one": "{{covered}} von {{count}} Operation ({{percent}} %)",
+    "coverageOperations_other": "{{covered}} von {{count}} Operationen ({{percent}} %)",
+    "coverageResponses_one": "{{covered}} von {{count}} dokumentierter Antwort ({{percent}} %)",
+    "coverageResponses_other": "{{covered}} von {{count}} dokumentierten Antworten ({{percent}} %)",
     "coverageNotCalled": "nicht aufgerufen",
     "coverageMissing": "keine Antwort: {{codes}}",
     "coverageUndocumented": "nicht dokumentierter Status: {{codes}}"

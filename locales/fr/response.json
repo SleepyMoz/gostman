@@ -80,7 +80,8 @@
       "tooLarge": "Ce corps fait {{size}}. Gostman décode jusqu’à {{limit}} : utilisez Hex ou enregistrez-le dans un fichier."
     },
     "bodyView": "Affichage du corps",
-    "checksPassed": "{{passed}} vérifications réussies sur {{total}}",
+    "checksPassed_one": "{{passed}} vérification réussie sur {{count}}",
+    "checksPassed_other": "{{passed}} vérifications réussies sur {{count}}",
     "history": {
       "menu": "Réponses précédentes",
       "latest": "Dernière réponse",

@@ -332,7 +332,7 @@ export const HistoryList = memo(function HistoryList({ entries, folders, actions
       )}
       {isJournal && isSearching && entries.length > 0 && (
         <p role="status" className="px-3 pb-1 text-2xs text-muted-foreground tabular-nums">
-          {HISTORY_TEXT.journal.filtered({ shown: formatNumber(foundCount), total: formatNumber(totalCalls) })}
+          {HISTORY_TEXT.journal.filtered({ shown: formatNumber(foundCount), total: formatNumber(totalCalls), count: totalCalls })}
         </p>
       )}
 

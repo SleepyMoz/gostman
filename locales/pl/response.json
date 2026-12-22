@@ -80,7 +80,7 @@
       "tooLarge": "Ta treść ma rozmiar {{size}}. Gostman dekoduje do {{limit}}, więc użyj widoku Hex lub zapisz ją do pliku."
     },
     "bodyView": "Widok treści",
-    "checksPassed": "Sprawdzenia zakończone powodzeniem: {{passed}} z {{total}}",
+    "checksPassed_other": "Sprawdzenia zakończone powodzeniem: {{passed}} z {{count}}",
     "history": {
       "menu": "Wcześniejsze odpowiedzi",
       "latest": "Najnowsza odpowiedź",

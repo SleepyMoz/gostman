@@ -36,7 +36,8 @@
     "failedChecks": "Fehlgeschlagene Prüfungen",
     "chartPassRate": "Erfolgsquote (letzte 10 Durchläufe)",
     "chartDuration": "p95-Dauer der Anfragen",
-    "chartLabel": "Erfolgsquote und p95-Dauer der letzten {{count}} Durchläufe",
+    "chartLabel_one": "Erfolgsquote und p95-Dauer des letzten Durchlaufs",
+    "chartLabel_other": "Erfolgsquote und p95-Dauer der letzten {{count}} Durchläufe",
     "form": {
       "name": "Name",
       "namePlaceholder": "Checkout, alle 5 Minuten",
@@ -79,7 +80,8 @@
     },
     "notifyTitleFailed": "{{name}} fehlgeschlagen",
     "notifyTitleRecovered": "{{name}} besteht wieder",
-    "notifyBody": "{{failed}} von {{requests}} Anfragen fehlgeschlagen.",
+    "notifyBody_one": "{{failed}} von {{count}} Anfrage fehlgeschlagen.",
+    "notifyBody_other": "{{failed}} von {{count}} Anfragen fehlgeschlagen.",
     "saveFailed": "Der Monitor konnte nicht gespeichert werden.",
     "runFailed": "Der Monitor konnte nicht ausgeführt werden."
   }

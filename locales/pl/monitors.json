@@ -38,7 +38,7 @@
     "failedChecks": "Nieudane sprawdzenia",
     "chartPassRate": "Odsetek udanych (ostatnie 10 uruchomień)",
     "chartDuration": "Czas trwania żądania p95",
-    "chartLabel": "Odsetek udanych i czas trwania p95 w ostatnich uruchomieniach (liczba: {{count}})",
+    "chartLabel_other": "Odsetek udanych i czas trwania p95 w ostatnich uruchomieniach (liczba: {{count}})",
     "form": {
       "name": "Nazwa",
       "namePlaceholder": "Zamówienie, co 5 minut",
@@ -81,7 +81,7 @@
     },
     "notifyTitleFailed": "{{name}}: niepowodzenie",
     "notifyTitleRecovered": "{{name}}: znów udane",
-    "notifyBody": "Nieudane żądania: {{failed}} z {{requests}}.",
+    "notifyBody_other": "Nieudane żądania: {{failed}} z {{count}}.",
     "saveFailed": "Nie udało się zapisać monitora.",
     "runFailed": "Nie udało się uruchomić monitora."
   }

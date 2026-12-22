@@ -37,7 +37,8 @@
     "failedChecks": "Controlli falliti",
     "chartPassRate": "Percentuale di successo (ultime 10 esecuzioni)",
     "chartDuration": "Durata p95 delle richieste",
-    "chartLabel": "Percentuale di successo e durata p95 nelle ultime {{count}} esecuzioni",
+    "chartLabel_one": "Percentuale di successo e durata p95 nell'ultima esecuzione",
+    "chartLabel_other": "Percentuale di successo e durata p95 nelle ultime {{count}} esecuzioni",
     "form": {
       "name": "Nome",
       "namePlaceholder": "Checkout, ogni 5 minuti",
@@ -80,7 +81,8 @@
     },
     "notifyTitleFailed": "{{name}} non riuscito",
     "notifyTitleRecovered": "{{name}} di nuovo superato",
-    "notifyBody": "{{failed}} richieste su {{requests}} non sono riuscite.",
+    "notifyBody_one": "{{failed}} richiesta su {{count}} non è riuscita.",
+    "notifyBody_other": "{{failed}} richieste su {{count}} non sono riuscite.",
     "saveFailed": "Impossibile salvare il monitor.",
     "runFailed": "Impossibile eseguire il monitor."
   }

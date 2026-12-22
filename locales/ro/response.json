@@ -80,7 +80,7 @@
       "tooLarge": "Acest corp are {{size}}. Gostman decodifică până la {{limit}}, deci folosiți Hex sau salvați-l într-un fișier."
     },
     "bodyView": "Vizualizarea corpului",
-    "checksPassed": "{{passed}} din {{total}} verificări reușite",
+    "checksPassed_other": "{{passed}} din {{count}} verificări reușite",
     "history": {
       "menu": "Răspunsuri anterioare",
       "latest": "Ultimul răspuns",

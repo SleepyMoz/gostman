@@ -37,7 +37,7 @@
     "failedChecks": "Verificări eșuate",
     "chartPassRate": "Rată de reușită (ultimele 10 rulări)",
     "chartDuration": "Durata p95 a cererilor",
-    "chartLabel": "Rata de reușită și durata p95 în ultimele {{count}} rulări",
+    "chartLabel_other": "Rata de reușită și durata p95 în ultimele {{count}} rulări",
     "form": {
       "name": "Nume",
       "namePlaceholder": "Checkout, la fiecare 5 minute",
@@ -80,7 +80,7 @@
     },
     "notifyTitleFailed": "{{name}} a eșuat",
     "notifyTitleRecovered": "{{name}} trece din nou",
-    "notifyBody": "{{failed}} din {{requests}} cereri au eșuat.",
+    "notifyBody_other": "{{failed}} din {{count}} cereri au eșuat.",
     "saveFailed": "Monitorul nu a putut fi salvat.",
     "runFailed": "Monitorul nu a putut rula."
   }

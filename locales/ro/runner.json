@@ -81,8 +81,8 @@
     "progressSkipped": "Omise: {{count}}",
     "socketSkipped": "Cererile WebSocket nu fac parte dintr-o rulare.",
     "coverageTitle": "Acoperire OpenAPI",
-    "coverageOperations": "{{covered}} din {{total}} operații ({{percent}}%)",
-    "coverageResponses": "{{covered}} din {{total}} răspunsuri documentate ({{percent}}%)",
+    "coverageOperations_other": "{{covered}} din {{count}} operații ({{percent}}%)",
+    "coverageResponses_other": "{{covered}} din {{count}} răspunsuri documentate ({{percent}}%)",
     "coverageNotCalled": "neapelată",
     "coverageMissing": "fără răspuns: {{codes}}",
     "coverageUndocumented": "stare nedocumentată: {{codes}}"

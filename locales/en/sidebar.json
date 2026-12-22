@@ -77,7 +77,8 @@
     },
     "journal": {
       "dayWithRelative": "{{relative}} · {{date}}",
-      "filtered": "{{shown}} of {{total}} calls"
+      "filtered_one": "{{shown}} of {{total}} call",
+      "filtered_other": "{{shown}} of {{total}} calls"
     },
     "showMore": "Show more",
     "sentOn": "Last sent {{date}}",

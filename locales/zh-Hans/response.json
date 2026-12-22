@@ -80,7 +80,7 @@
       "tooLarge": "此响应体大小为 {{size}}。Gostman 最多解码 {{limit}}，请使用十六进制视图或将其保存到文件。"
     },
     "bodyView": "响应体视图",
-    "checksPassed": "{{total}} 项检查中有 {{passed}} 项通过",
+    "checksPassed_other": "{{count}} 项检查中有 {{passed}} 项通过",
     "history": {
       "menu": "更早的响应",
       "latest": "最新响应",

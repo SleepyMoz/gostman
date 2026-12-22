@@ -37,7 +37,8 @@
     "failedChecks": "Verificações reprovadas",
     "chartPassRate": "Taxa de aprovação (últimas 10 execuções)",
     "chartDuration": "Duração p95 das requisições",
-    "chartLabel": "Taxa de aprovação e duração p95 nas últimas {{count}} execuções",
+    "chartLabel_one": "Taxa de aprovação e duração p95 na última execução",
+    "chartLabel_other": "Taxa de aprovação e duração p95 nas últimas {{count}} execuções",
     "form": {
       "name": "Nome",
       "namePlaceholder": "Checkout, a cada 5 minutos",
@@ -80,7 +81,8 @@
     },
     "notifyTitleFailed": "{{name}} falhou",
     "notifyTitleRecovered": "{{name}} voltou a passar",
-    "notifyBody": "{{failed}} de {{requests}} requisições falharam.",
+    "notifyBody_one": "{{failed}} de {{count}} requisição falhou.",
+    "notifyBody_other": "{{failed}} de {{count}} requisições falharam.",
     "saveFailed": "Não foi possível salvar o monitor.",
     "runFailed": "Não foi possível executar o monitor."
   }
