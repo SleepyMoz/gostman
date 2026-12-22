@@ -68,13 +68,48 @@ Interface text lives in `locales/en/` and is translated in `locales/<language>/`
 | `agent/`, `mcp/`, `redact/` | The MCP server, its tools and the redaction of secrets. |
 | `mcpclient/` | The MCP client used to test MCP servers. |
 | `capture/`, `loopback/` | The forwarding capture and the localhost-only listener it shares with the mock server. |
+| `cmd/` | The command line programs: `gostman/` and `local/` (see `cmd/local/` below). |
 | `cmd/gostman/` | The `gostman` command line. |
 | `gostman-gui/` | Wails desktop application: `app.go` (bindings and storage), `websocket.go`, packaging assets in `build/`. |
 | `gostman-gui/frontend/` | React interface used by both targets. `src/App.jsx` is the desktop entry, `src/WebApp.jsx` the web entry. |
-| `gostman-gui/frontend/src/lib/` | Interface logic without JSX, one folder per domain: `request`, `response`, `tree` (collection tree, sidebar, search, trash), `run` (send pipeline, runner, load and negative tests), `data` (import, export, share, scan and lint clients), `specs`, `variables`, `auth`, `secrets`, `json`, `storage`, `shell` (dialogs, windows, shortcuts, platform), `features`, `appearance`, `tabs`, `mcp`, `graphql`, `grpc`, `capture`, `codegen`, `git`, `mock`, `flows`, `monitors`, `realtime`, `ai`, `scripting`, `backend`, `i18n` and `docs`. A `*Text.js` module sits in the folder of the code that uses it. The files left at the top are shared on purpose, for example small helpers (`utils`, `dataUtils`, `base64`, `byteSize`, `constants`, `idle`, `webAddress`, `shownUrl`, `markdown`, `motion`), app-wide modules (`appText`, `appStoreText`, `dataText`, `sizeText`, `workspaceActions`) and the files the site build reads (`siteLinks`, `firstVisit`, `routePrefetch`, `pwa`, `about`, `docs`). |
+| `gostman-gui/frontend/src/lib/` | Interface logic without JSX, one folder per domain: `request`, `response`, `tree` (collection tree, sidebar, search, trash), `run` (send pipeline, runner, load and negative tests), `data` (import, export, share, scan and lint clients), `specs`, `variables`, `auth`, `secrets`, `json`, `storage`, `shell` (dialogs, windows, shortcuts, platform), `features`, `appearance`, `tabs`, `mcp`, `graphql`, `grpc`, `capture`, `codegen`, `git`, `mock`, `flows`, `monitors`, `realtime`, `ai`, `scripting`, `actions` (action handlers for files, folders, requests, history and runs), `agents` (agent activity and session), `binary` (decodes binary bodies such as CBOR and MessagePack), `comments` (request and folder comments), `conditions` (condition presets and simulation), `dependencies` (request dependency graph), `markdown` (Markdown rendering), `proxy` (proxy settings), `backend`, `i18n` and `docs`. A `*Text.js` module sits in the folder of the code that uses it. The files left at the top are shared on purpose, for example small helpers (`utils`, `dataUtils`, `base64`, `byteSize`, `constants`, `idle`, `webAddress`, `shownUrl`, `markdown`, `motion`), app-wide modules (`appText`, `appStoreText`, `dataText`, `sizeText`, `workspaceActions`) and the files the site build reads (`siteLinks`, `firstVisit`, `routePrefetch`, `pwa`, `about`, `docs`). |
 | `gostman-gui/frontend/src/components/` | React components in the same domain folders (`request`, `response`, `sidebar`, `shell`, `tools`, `variables`, `data`, `auth`, `mock`, `git`, ...), plus `ui/` for primitives, `landing/` and `docs/` for the site. `Workspace` and the page components (`LandingPage`, `GuidePage`) stay at the top. A new file goes in the folder of its domain, not at the top. |
 | `api/` | Vercel serverless functions. `proxy.go` exposes the engine to the web app. |
 | `cmd/local/` | The same proxy as a local server for development. |
+| `loader/` | Loads an export file or workspace folder for the command line, including Bruno and OpenCollection folders, as a collection the runner sends. |
+| `importer/` | Converts Bruno and OpenCollection folders, with their scripts, checks and auth, into Gostman workspace files. |
+| `openapi/` | Reads OpenAPI documents for contract checks, fuzzing, examples, diff, mock routes and importing a spec as a collection. |
+| `scan/` | Secret scanner: token formats, entropy checks and the rules that decide whether a value is a credential. |
+| `fuzz/` | Fuzzing of OpenAPI operations: builds altered cases from the schema and runs them. |
+| `loadtest/` | Load test runner: workers, pacing, stages, latency histogram and thresholds. |
+| `monitor/` | Scheduled runs: stores run records, compares runs over time and sends failure notifications. |
+| `tui/` | The terminal interface for browsing, editing and sending requests, with the Git tab. |
+| `secrets/` | Clients for secret managers such as Vault, AWS, Azure, Google Cloud, 1Password and Bitwarden. |
+| `ai/` | AI assistant providers (Anthropic, Gemini, OpenAI) and their request and error handling. |
+| `gitutil/` | Git and GitHub helpers: branches, diffs, commits, the GitHub CLI and change history. |
+| `locales/` | Translations and the generated message codes used by the app and the command line. |
+| `editors/` | Editor integrations; `editors/vscode/` is the VS Code extension. |
+| `editors/vscode/` | The VS Code extension for workspace files. |
+| `examples/` | Example workspace collections that call public test APIs. |
+| `docs/` | User documentation. |
+| `atomicfile/` | Writes a file through a temporary file and rename so a crash does not leave half a file. |
+| `awscreds/` | Reads AWS profiles, SSO sessions and `credential_process` for Signature V4 auth. |
+| `childproc/` | Runs a child process with capped output and no console window on Windows. |
+| `datafile/` | Reads CSV, XLSX and JSON data files for `--data`. |
+| `deeplink/` | Parses `gostman://` links that open a workspace or request in the app. |
+| `jsonvalue/` | JSON values and JSON pointers shared by the spec and document code. |
+| `kerberos/` | Kerberos and SPNEGO for Negotiate auth. |
+| `pac/` | Evaluates PAC scripts to pick a proxy. |
+| `responses/` | Keeps recent responses for the desktop app's History, outside the workspace. |
+| `skills/` | The embedded agent skill file (`SKILL.md`). |
+| `versioncheck/` | Checks for a newer version and shows the update notice. |
+| `wait/` | Waits for a duration and stops early when the context is cancelled. |
+| `yamlvalue/` | Decodes YAML into JSON-like values while keeping scalar types. |
+| `.github/` | CI workflows and Dependabot config. |
+| `scripts/` | Install scripts and package update scripts. |
+| `packaging/` | Files for package managers such as winget. |
+| `benchmarks/` | Benchmark scripts, a workspace generator and recorded results. |
+| `screenshots/` | Screenshots used by the README and docs. |
 
 `git blame` shows the commit that moved the frontend files into folders for every moved line. Run `git config blame.ignoreRevsFile .git-blame-ignore-revs` once per clone to skip the commits listed in that file; GitHub already does.
 
