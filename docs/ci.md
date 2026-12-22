@@ -120,6 +120,8 @@ gostman run api --cacert corp-ca.pem --client-cert client.pem --client-key clien
 
 Without `--proxy`, the `HTTPS_PROXY`, `HTTP_PROXY` and `NO_PROXY` variables of the job are used. gRPC, OAuth 2 token requests and `sendRequest` in scripts go through the same proxy and certificates. A workspace's `network` section in `gostman.yaml` applies too, and the flags win over it. Write certificates from CI secrets to files at the start of the job, keep the passphrase in a secret variable, and pass its name: `--client-cert client.p12 --client-cert-pass-env CLIENT_CERT_PASSPHRASE`. A missing file, a file that is not a certificate, or a wrong or missing passphrase exits 2 before anything is sent.
 
+The recipes below install the CLI in different ways. To keep a pipeline on one release and check the download, see [Pin the version and check the download](#pin-the-version-and-check-the-download).
+
 ## GitHub Actions
 
 The composite action at the root of this repository installs the CLI and runs a collection.
@@ -150,6 +152,8 @@ jobs:
 ```
 
 If the environment you run against is marked **Protected** in the app, the command refuses it; add `--allow-protected` to `extra-args` (or to the `gostman` command) once you have decided that the pipeline may send to it. See [Protected environments](cli.md#protected-environments).
+
+The action installs the archive for the runner: Linux, macOS and Windows, on x64 and ARM64 runners, and it checks the file against the `SHA256SUMS` of the release. Leave `version` at its default `latest`, or give a release such as `1.34.1` to pin it.
 
 Pin the action to a release tag or a commit once you depend on it. Inputs: `collection`, `version`, `environment`, `folder`, `data`, `reporter`, `output`, `redact` (on; `false` shows secret values), `bail`, `strict`, `extra-args`, `summary`, `comment`, `github-token`. Outputs: `exit-code`, `report`. The step fails when the exit code is not 0, so use `if: always()` on steps that publish the report.
 
@@ -234,6 +238,30 @@ gostman run orders-api --env Production --every 5m --notify-env SLACK_WEBHOOK
 The desktop and web apps have a [Monitors dialog](runner-load-and-scan.md#monitors) that does the same while the app or tab is open, with a chart of the history; it is meant for watching a collection during the day, not for checks that must run when your computer is off.
 
 Run it under whatever restarts it, such as a systemd unit or `docker run --restart unless-stopped`. For cron, a crontab line such as `*/15 * * * * gostman run /srv/orders-api --env Production --var-from-env API_TOKEN --record --notify-env SLACK_WEBHOOK` runs it every fifteen minutes and saves each run to the history; with cron, `--notify` sends a message for every failing run, because each run is a new process that does not know the last result. In a CI job, `--record` writes into the checkout of that job, which is discarded unless you upload `.gostman/runs/`.
+
+## Pin the version and check the download
+
+The recipes on this page download `releases/latest/download/...`, so a new release changes what a pipeline runs without a commit in the project. Once a pipeline matters, pin the release and check the file against the release's `SHA256SUMS`.
+
+The install script takes the release in `GOSTMAN_VERSION` and the folder to install into in `GOSTMAN_INSTALL_DIR`, and it stops with "Nothing was installed" when the file does not match `SHA256SUMS`. With `GOSTMAN_INSTALL_DIR=.` it leaves `./gostman`, the path the recipes use:
+
+```bash
+curl -fsSL https://gostman.com/install.sh | GOSTMAN_VERSION=1.34.1 GOSTMAN_INSTALL_DIR=. sh
+```
+
+A plain `curl` download is pinned by replacing `latest/download` with `download/v1.34.1` in the address, and checked in one more step:
+
+```bash
+base=https://github.com/kunalgoesbyken/gostman/releases/download/v1.34.1
+curl -fsSL -O "$base/gostman-cli-linux-amd64.tar.gz"
+curl -fsSL -O "$base/SHA256SUMS"
+sha256sum -c --ignore-missing SHA256SUMS
+tar -xzf gostman-cli-linux-amd64.tar.gz
+```
+
+1.34.1 was the current release when this page was written, so take the version from the [releases page](https://github.com/kunalgoesbyken/gostman/releases). A wrong version stops at the download with an error and installs nothing.
+
+On an ARM Linux runner, download `gostman-cli-linux-arm64.tar.gz` instead of the amd64 archive. The install script and the action choose the archive from the machine themselves, so they need no change.
 
 ## GitLab CI
 
