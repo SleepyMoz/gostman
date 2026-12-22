@@ -16,6 +16,7 @@ type linting struct {
 	location string
 	config   string
 	reporter string
+	output   string
 	failOn   lint.Severity
 }
 
@@ -26,6 +27,7 @@ func parseLinting(arguments []string) (linting, error) {
 	flags.SetOutput(io.Discard)
 	flags.StringVar(&parsed.config, "config", "", "")
 	flags.StringVar(&parsed.reporter, "reporter", lint.FormatText, "")
+	flags.StringVar(&parsed.output, "output", "", "")
 	flags.StringVar(&failOn, "fail-on", string(lint.SeverityError), "")
 	positional, err := parseInterspersed(flags, arguments)
 	if err != nil {
@@ -73,11 +75,19 @@ func lintCommand(arguments []string, stdout, stderr *os.File) int {
 	if err != nil {
 		return misuse(stderr, err.Error())
 	}
+	output, err := openReportOutput(parsed.output, stdout)
+	if err != nil {
+		return outputFailed(stderr, err, exitPassed)
+	}
+	defer output.abandon()
 	report, err := parsed.run()
 	if err != nil {
 		return complain(stderr, err)
 	}
-	if err := lint.Write(stdout, report, parsed.reporter, parsed.failOn); err != nil {
+	if err := lint.Write(output.writer, report, parsed.reporter, parsed.failOn); err != nil {
+		return complain(stderr, err)
+	}
+	if err := output.finish(); err != nil {
 		return complain(stderr, err)
 	}
 	if report.Reaches(parsed.failOn) {

@@ -335,7 +335,7 @@ gostman load --concurrency 50 --requests 5000 GET https://example.com/health
 ```
 
 - `--concurrency n` (default 10, at most 500), `--duration 30s` (default 10s unless `--requests` is set; at most 10m) or `--requests n` (at most 1,000,000), `--rps n` to cap the rate and `--ramp 5s` to start workers gradually. With `--rps` and no `--ramp` or `--stages`, each request is timed from the moment its slot came up, not from the moment a worker was free, so a slow server shows up in the percentiles; the report says how many requests started late (`lateStarts`, `mostLateMs`).
-- `--fail-status 400` counts that status and above as failed (default 500), and `--reporter json` prints the result as JSON instead of text.
+- `--fail-status 400` counts that status and above as failed (default 500), and `--reporter json` prints the result as JSON instead of text. `--output file` writes the report to a file instead of standard output, creates missing folders, and prints only `Wrote file.`; the exit code does not change.
 - `--threshold 'p95<300'` and `--threshold 'errors<1%'` (repeatable) set k6-style pass or fail thresholds on `min`, `avg`, `med`, `p50`, `p90`, `p95`, `p99`, `max`, `errors`, `failed` and `rps`, with `<`, `<=`, `>` or `>=`; each result is printed and is in the JSON report as `checks`. See [Threshold expressions](runner-load-and-scan.md#threshold-expressions).
 - `--stages 10s:5,30s:20,10s:0` changes the number of workers over time. Each pair is a duration and the number of workers to reach, moving in a straight line from the previous target (zero at the start). It replaces `--concurrency`, `--duration` and `--ramp`, which are refused with it.
 - `--max-p95 500ms` and `--max-error-rate 1%` are shorthand for `--threshold p95<=500ms` and `--threshold errors<=1%`; the command exits 1 when a threshold is breached. Exit 1 also follows an interrupt and a run in which no request succeeded; 2 means bad input.
@@ -352,7 +352,7 @@ gostman scan orders-api --fail-on high
 ```
 
 - Findings are listed high before medium, then by location. Each shows at most the first four characters of a value, never the value, plus a short fingerprint that stays the same between runs.
-- `--reporter text|json`, `--fail-on high|medium|none` (default `medium`; exit 1 when a finding is at or above it) and `--skip-examples`.
+- `--reporter text|json`, `--fail-on high|medium|none` (default `medium`; exit 1 when a finding is at or above it), `--skip-examples` and `--output file` to write the report to a file.
 - When the target is a file that has to be imported first (an export from another tool, for example), a remote `$ref` is fetched only from public addresses: local and private addresses are refused. `import` does the same.
 - It is a heuristic. It can miss a token glued to other characters, a human-chosen password that does not look random, and files outside the collection such as `.env`. A clean scan is not proof that nothing is exposed.
 - The desktop and web apps have a **Scan for secrets** command, the Share tab warns before you create a link or file when something is found, and the Export tab shows a notice.
@@ -375,7 +375,7 @@ For each request it sends:
 
 Findings: `accepted` (a 2xx or 3xx where a rejection was expected; high for credentials, medium for wrong types, malformed and oversized bodies, low for a removed field, which may be optional), `server-error` (5xx), `stack-trace` and `sql-error` (the body shows one), and `reflected` (an injected string comes back unchanged). Findings are hints to review, and an API can accept an input on purpose.
 
-Requests are sent for real, so run it against a test or staging environment. Only `localhost` and loopback addresses and the hosts named with `--allow-host` (repeatable; a host name, an IP address, a CIDR range such as `10.0.0.0/24` or a pattern such as `*.staging.example.com`) are contacted; a request to any other host gets no response and is counted as not sent. The default rate is 5 requests a second (`--rate`) and a run stops after 300 requests (`--max-requests`). `--only` and `--folder` limit it to some requests. The app has the same checks in **Negative tests**; see [Negative tests](runner-load-and-scan.md#negative-tests). Agent sessions (`gostman mcp`) have no tool for it. `--reporter json` prints the findings as JSON. The command exits 1 when a finding has the severity of `--fail-on` (`low`, `medium` by default, `high` or `none`) or higher, 2 for wrong input, 0 otherwise. Variants are built from the saved requests, so requests created from an OpenAPI spec are covered through their saved bodies and parameters.
+Requests are sent for real, so run it against a test or staging environment. Only `localhost` and loopback addresses and the hosts named with `--allow-host` (repeatable; a host name, an IP address, a CIDR range such as `10.0.0.0/24` or a pattern such as `*.staging.example.com`) are contacted; a request to any other host gets no response and is counted as not sent. The default rate is 5 requests a second (`--rate`) and a run stops after 300 requests (`--max-requests`). `--only` and `--folder` limit it to some requests. The app has the same checks in **Negative tests**; see [Negative tests](runner-load-and-scan.md#negative-tests). Agent sessions (`gostman mcp`) have no tool for it. `--reporter json` prints the findings as JSON and `--output file` writes the report to a file. The command exits 1 when a finding has the severity of `--fail-on` (`low`, `medium` by default, `high` or `none`) or higher, 2 for wrong input, 0 otherwise. Variants are built from the saved requests, so requests created from an OpenAPI spec are covered through their saved bodies and parameters.
 
 ## Fuzzing from an OpenAPI spec
 
@@ -387,7 +387,7 @@ gostman fuzz openapi.yaml --base-url http://localhost:8080 --seed 7 --max 300
 
 Each input is sent to `--base-url` (default: the first server in the document). Findings: `server-error` (a 5xx, high), `timeout` (no answer within `--timeout`, default 10 seconds, medium) and `contract` (the answer breaks the response schemas or documented status codes of the document, medium). The same `--seed` (default 1) gives the same requests, so a finding can be reproduced; `--per-operation` (default 25) bounds the inputs for each operation and `--max` (default 200) the whole run. `--only "GET /pets/{id}"` limits the run to operations (repeatable). Variables the document's security schemes need, such as `{{token}}`, come from `--var` and `--var-from-env`; their values are masked in the output.
 
-Like [Negative tests](#negative-tests), requests are sent for real, only `localhost` and the hosts named with `--allow-host` (the same names, ranges and patterns) are contacted, the rate is 5 requests a second (`--rate`), `--reporter json` prints JSON and `--fail-on` (`low`, `medium` by default, `high` or `none`) sets the severity that exits 1. Agent sessions have no tool for it.
+Like [Negative tests](#negative-tests), requests are sent for real, only `localhost` and the hosts named with `--allow-host` (the same names, ranges and patterns) are contacted, the rate is 5 requests a second (`--rate`), `--reporter json` prints JSON, `--output file` writes the report to a file and `--fail-on` (`low`, `medium` by default, `high` or `none`) sets the severity that exits 1. Agent sessions have no tool for it.
 
 ## Linting an OpenAPI spec
 
@@ -399,7 +399,7 @@ A spec on disk can pull in other files with `$ref`, but only files inside the cu
 gostman lint openapi.yaml --reporter junit --fail-on warning
 ```
 
-- `--reporter text|json|junit`, `--fail-on error|warning|none` (default `error`).
+- `--reporter text|json|junit`, `--fail-on error|warning|none` (default `error`) and `--output file` to write the report to a file.
 - `--config file` or a `.gostman/lint.yaml` in the current folder turns rules off or changes their severity under `rules:`.
 - The spec viewer has a **Lint** tab in the desktop and web apps.
 
@@ -416,7 +416,7 @@ git show main:openapi.yaml > old.yaml && gostman diff old.yaml openapi.yaml --js
 - Non-breaking: an added operation, an optional parameter or property, a looser limit, a removed optional request property.
 - Informational: a new version number or server address, a deprecated operation, an added response or security scheme.
 - Very large, deeply nested or heavily linked specs are compared within a work limit. When it is reached the report says it is incomplete, and `--fail-on breaking` and `--fail-on any` exit 1 whatever was found. `--timeout` (default 1 minute) stops a slow comparison with an error.
-- Only local `#/...` references are followed. `--json` prints the report as JSON, `--fail-on breaking|any|none` (default `none`) sets when the exit status is 1. The spec viewer's sync dialog and the **Compare API specs** command show the same list in the apps.
+- Only local `#/...` references are followed. `--json` prints the report as JSON, `--output file` writes the report to a file, and `--fail-on breaking|any|none` (default `none`) sets when the exit status is 1. The spec viewer's sync dialog and the **Compare API specs** command show the same list in the apps.
 
 ## Generated documentation
 

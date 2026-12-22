@@ -33,6 +33,7 @@ type fuzzing struct {
 	timeout      time.Duration
 	failOn       string
 	reporter     string
+	output       string
 	network      *networkSettings
 }
 
@@ -51,6 +52,7 @@ func parseFuzzing(arguments []string) (fuzzing, error) {
 	flags.DurationVar(&parsed.timeout, "timeout", fuzz.DefaultTimeout, "")
 	flags.StringVar(&parsed.failOn, "fail-on", "medium", "")
 	flags.StringVar(&parsed.reporter, "reporter", report.FormatText, "")
+	flags.StringVar(&parsed.output, "output", "", "")
 	parsed.network = networkFlags(flags)
 	positional, err := parseInterspersed(flags, arguments)
 	if err != nil {
@@ -135,6 +137,11 @@ func fuzzCommand(arguments []string, stdout, stderr *os.File) int {
 	if err != nil {
 		return misuse(stderr, err.Error())
 	}
+	output, err := openReportOutput(parsed.output, stdout)
+	if err != nil {
+		return outputFailed(stderr, err, exitPassed)
+	}
+	defer output.abandon()
 	network, err := parsed.network.network(runner.Collection{})
 	if err != nil {
 		return complain(stderr, err)
@@ -175,7 +182,10 @@ func fuzzCommand(arguments []string, stdout, stderr *os.File) int {
 	if ctx.Err() != nil || parsed.reaches(outcome) {
 		code = exitFailed
 	}
-	if err := parsed.write(stdout, outcome); err != nil {
+	if err := parsed.write(output.writer, outcome); err != nil {
+		return outputFailed(stderr, err, code)
+	}
+	if err := output.finish(); err != nil {
 		return outputFailed(stderr, err, code)
 	}
 	return code

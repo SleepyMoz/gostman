@@ -42,6 +42,7 @@ type negating struct {
 	maxRequests    int
 	failOn         string
 	reporter       string
+	output         string
 	network        *networkSettings
 }
 
@@ -59,6 +60,7 @@ func parseNegating(arguments []string) (negating, error) {
 	flags.IntVar(&parsed.maxRequests, "max-requests", runner.DefaultNegativeRequests, "")
 	flags.StringVar(&parsed.failOn, "fail-on", "medium", "")
 	flags.StringVar(&parsed.reporter, "reporter", report.FormatText, "")
+	flags.StringVar(&parsed.output, "output", "", "")
 	parsed.network = networkFlags(flags)
 	positional, err := parseInterspersed(flags, arguments)
 	if err != nil {
@@ -128,6 +130,11 @@ func negativeCommand(arguments []string, stdout, stderr *os.File) int {
 	if err != nil {
 		return misuse(stderr, err.Error())
 	}
+	output, err := openReportOutput(parsed.output, stdout)
+	if err != nil {
+		return outputFailed(stderr, err, exitPassed)
+	}
+	defer output.abandon()
 	stored, err := loader.Load(parsed.source)
 	if err != nil {
 		return complain(stderr, err)
@@ -158,7 +165,10 @@ func negativeCommand(arguments []string, stdout, stderr *os.File) int {
 	if ctx.Err() != nil || parsed.reaches(outcome) {
 		code = exitFailed
 	}
-	if err := parsed.write(stdout, outcome); err != nil {
+	if err := parsed.write(output.writer, outcome); err != nil {
+		return outputFailed(stderr, err, code)
+	}
+	if err := output.finish(); err != nil {
 		return outputFailed(stderr, err, code)
 	}
 	return code

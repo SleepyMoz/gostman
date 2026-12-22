@@ -361,6 +361,7 @@ load
   --cacert, --client-cert, --client-key, --client-cert-pass-env, --proxy,
   --noproxy             as for run
   --reporter <format>   text or json (default text)
+  --output <file>       write the report to this file instead of stdout
   --max-p95 <time>      exit 1 when the 95th percentile latency is higher
   --max-error-rate <p>  exit 1 when more than p percent fail, for example 1%
                         Exit 1 also follows an interrupt and a run in which no
@@ -548,6 +549,7 @@ scan
   Findings show at most the first 4 characters of a value, never the value.
 
   --reporter <format>   text or json (default text)
+  --output <file>       write the report to this file instead of stdout
   --fail-on <level>     high, medium or none (default medium): the lowest
                         severity that makes the command exit with status 1
   --skip-examples       leave out saved example responses, which are scanned
@@ -572,6 +574,7 @@ negative
   --env, --allow-protected, --var, --var-from-env, --cacert, --client-cert,
   --client-key, --proxy as for run
   --reporter text|json  how to print the result (default text)
+  --output <file>       write the result to this file instead of stdout
   --fail-on <level>     exit 1 for findings of this severity or higher: low,
                         medium (default), high or none
 
@@ -595,12 +598,14 @@ fuzz
   --rate <n>            requests per second (default 5)
   --reporter text|json, --fail-on <level>, --var, --var-from-env, --cacert,
   --client-cert, --client-key, --proxy as for negative
+  --output <file>       write the report to this file instead of stdout
 
 lint
   Check an OpenAPI 3.x or Swagger 2.0 document (JSON or YAML, a file or an
   http(s) address) against the built-in rules and print the findings.
 
   --reporter <format>   text, json or junit (default text)
+  --output <file>       write the report to this file instead of stdout
   --fail-on <level>     error, warning or none (default error): the lowest
                         severity that makes the exit status 1
   --config <file>       rule settings; without it .gostman/lint.yaml in the
@@ -614,6 +619,7 @@ diff
   and enum changes, response changes and authentication changes.
 
   --json                print the report as JSON
+  --output <file>       write the report to this file instead of stdout
   --fail-on <level>     breaking, any or none (default none): exit 1 when a
                         breaking change, or any change, was found
   --timeout <duration>  stop the comparison after this long (default 1m0s)

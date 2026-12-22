@@ -19,6 +19,7 @@ type comparing struct {
 	oldLocation string
 	newLocation string
 	asJSON      bool
+	output      string
 	failOn      string
 	timeout     time.Duration
 }
@@ -28,6 +29,7 @@ func parseComparing(arguments []string) (comparing, error) {
 	flags := flag.NewFlagSet("diff", flag.ContinueOnError)
 	flags.SetOutput(io.Discard)
 	flags.BoolVar(&parsed.asJSON, "json", false, "")
+	flags.StringVar(&parsed.output, "output", "", "")
 	flags.StringVar(&parsed.failOn, "fail-on", diff.FailNone, "")
 	flags.DurationVar(&parsed.timeout, "timeout", diffTimeout, "")
 	positional, err := parseInterspersed(flags, arguments)
@@ -50,6 +52,11 @@ func diffCommand(arguments []string, stdout, stderr *os.File) int {
 	if err != nil {
 		return misuse(stderr, err.Error())
 	}
+	output, err := openReportOutput(parsed.output, stdout)
+	if err != nil {
+		return outputFailed(stderr, err, exitPassed)
+	}
+	defer output.abandon()
 	options := specFileOptions(engine.Policy{})
 	ctx, cancel := context.WithTimeout(context.Background(), parsed.timeout)
 	defer cancel()
@@ -61,7 +68,10 @@ func diffCommand(arguments []string, stdout, stderr *os.File) int {
 	if parsed.asJSON {
 		format = diff.FormatJSON
 	}
-	if err := diff.Write(stdout, report, format); err != nil {
+	if err := diff.Write(output.writer, report, format); err != nil {
+		return complain(stderr, err)
+	}
+	if err := output.finish(); err != nil {
 		return complain(stderr, err)
 	}
 	if report.Reaches(parsed.failOn) {

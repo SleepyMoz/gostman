@@ -21,6 +21,7 @@ import (
 type scanning struct {
 	source    string
 	reporter  string
+	output    string
 	threshold scan.Threshold
 	failOn    string
 	options   scan.Options
@@ -46,6 +47,7 @@ func parseScanning(arguments []string) (scanning, error) {
 	flags := flag.NewFlagSet("scan", flag.ContinueOnError)
 	flags.SetOutput(io.Discard)
 	flags.StringVar(&parsed.reporter, "reporter", report.FormatText, "")
+	flags.StringVar(&parsed.output, "output", "", "")
 	flags.StringVar(&parsed.failOn, "fail-on", "medium", "")
 	flags.BoolVar(&parsed.options.SkipExamples, "skip-examples", false, "")
 	positional, err := parseInterspersed(flags, arguments)
@@ -137,6 +139,11 @@ func scanCommand(arguments []string, stdout, stderr *os.File) int {
 	if err != nil {
 		return misuse(stderr, err.Error())
 	}
+	output, err := openReportOutput(parsed.output, stdout)
+	if err != nil {
+		return outputFailed(stderr, err, exitPassed)
+	}
+	defer output.abandon()
 	collection, err := loadScanTarget(parsed.source)
 	if err != nil {
 		return complain(stderr, err)
@@ -146,7 +153,10 @@ func scanCommand(arguments []string, stdout, stderr *os.File) int {
 	if report.Reaches(parsed.threshold) {
 		code = exitFailed
 	}
-	if err := parsed.write(stdout, report); err != nil {
+	if err := parsed.write(output.writer, report); err != nil {
+		return outputFailed(stderr, err, code)
+	}
+	if err := output.finish(); err != nil {
 		return outputFailed(stderr, err, code)
 	}
 	return code

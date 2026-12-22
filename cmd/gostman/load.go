@@ -27,6 +27,7 @@ type loading struct {
 	workspace  string
 	request    string
 	reporter   string
+	output     string
 	duration   time.Duration
 	ramp       time.Duration
 	maxP95     time.Duration
@@ -52,6 +53,7 @@ func parseLoading(arguments []string) (loading, error) {
 	flags.DurationVar(&parsed.ramp, "ramp", 0, "")
 	flags.IntVar(&parsed.config.FailureStatus, "fail-status", loadtest.DefaultFailureFrom, "")
 	flags.StringVar(&parsed.reporter, "reporter", report.FormatText, "")
+	flags.StringVar(&parsed.output, "output", "", "")
 	flags.DurationVar(&parsed.maxP95, "max-p95", 0, "")
 	flags.StringVar(&parsed.maxErrors, "max-error-rate", "", "")
 	flags.StringVar(&parsed.stages, "stages", "", "")
@@ -185,7 +187,7 @@ func (loading) verdict(stderr io.Writer, outcome loadtest.Report, interrupted bo
 	return exitPassed
 }
 
-func (l loading) execute(stdout, stderr io.Writer) int {
+func (l loading) execute(output *reportOutput, stderr io.Writer) int {
 	stored, err := l.collection()
 	if err != nil {
 		return complain(stderr, err)
@@ -208,7 +210,10 @@ func (l loading) execute(stdout, stderr io.Writer) int {
 		return complain(stderr, errors.New(client.Text(err.Error())))
 	}
 	code := l.verdict(stderr, outcome, ctx.Err() != nil)
-	if err := printLoad(stdout, l.reporter, outcome); err != nil {
+	if err := printLoad(output.writer, l.reporter, outcome); err != nil {
+		return outputFailed(stderr, err, code)
+	}
+	if err := output.finish(); err != nil {
 		return outputFailed(stderr, err, code)
 	}
 	return code
@@ -219,5 +224,10 @@ func loadCommand(arguments []string, stdout, stderr *os.File) int {
 	if err != nil {
 		return misuse(stderr, err.Error())
 	}
-	return parsed.execute(stdout, stderr)
+	output, err := openReportOutput(parsed.output, stdout)
+	if err != nil {
+		return outputFailed(stderr, err, exitPassed)
+	}
+	defer output.abandon()
+	return parsed.execute(output, stderr)
 }
