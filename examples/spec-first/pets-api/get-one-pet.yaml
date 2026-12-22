@@ -1,0 +1,37 @@
+id: 9bdb210c-2fce-4262-93e3-2581b393340a
+name: Get one pet
+description: |-
+  Get one pet
+
+  Parameters:
+  - petId (path, required)
+order: 3
+method: GET
+url: '{{baseUrl}}/pets/{{petId}}'
+vars:
+  - key: petId
+    value: "1"
+assertions:
+  - expression: res.status
+    operator: eq
+    value: "200"
+  - expression: res.body.id
+    operator: isNumber
+  - expression: res.body.name
+    operator: isString
+examples:
+  - id: ex-9f76bf03-1
+    name: 200 The pet
+    status: 200
+    headers:
+      - key: Content-Type
+        value: application/json
+    body: |-
+      {
+        "id": 0,
+        "name": "string",
+        "tag": "string"
+      }
+    bodyEncoding: utf8
+    contentType: application/json
+    isDefault: true

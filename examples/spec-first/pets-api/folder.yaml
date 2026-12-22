@@ -1,0 +1,5 @@
+id: 7c3d5e6e-8955-47c6-abaa-0a5a707c23cb
+name: Pets API
+order: 1
+collectionVariables:
+  baseUrl: http://localhost:4012

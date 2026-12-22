@@ -1,0 +1,32 @@
+id: ca33b26a-2309-4c46-bcee-f2c4df344660
+name: List all pets
+description: List all pets
+order: 1
+method: GET
+url: '{{baseUrl}}/pets'
+assertions:
+  - expression: res.status
+    operator: eq
+    value: "200"
+  - expression: res.body
+    operator: isArray
+  - expression: res.body[0].name
+    operator: isString
+examples:
+  - id: ex-b0bd07bf-1
+    name: 200 The pets
+    status: 200
+    headers:
+      - key: Content-Type
+        value: application/json
+    body: |-
+      [
+        {
+          "id": 0,
+          "name": "string",
+          "tag": "string"
+        }
+      ]
+    bodyEncoding: utf8
+    contentType: application/json
+    isDefault: true

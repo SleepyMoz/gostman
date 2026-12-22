@@ -1,0 +1,35 @@
+id: 752c4043-bfc5-4759-ad97-fe4903a0f9c9
+name: Add a pet
+description: Add a pet
+order: 2
+method: POST
+url: '{{baseUrl}}/pets'
+bodyType: json
+body: |-
+  {
+    "name": "Rex"
+  }
+assertions:
+  - expression: res.status
+    operator: eq
+    value: "201"
+  - expression: res.body.id
+    operator: isNumber
+  - expression: res.body.name
+    operator: isString
+examples:
+  - id: ex-2151614f-1
+    name: 201 The new pet
+    status: 201
+    headers:
+      - key: Content-Type
+        value: application/json
+    body: |-
+      {
+        "id": 0,
+        "name": "string",
+        "tag": "string"
+      }
+    bodyEncoding: utf8
+    contentType: application/json
+    isDefault: true
