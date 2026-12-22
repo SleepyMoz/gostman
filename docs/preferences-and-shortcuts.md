@@ -28,51 +28,74 @@ Open it with Ctrl+K, or with the **Commands** button in the header (shown on wid
 | **Copy request** | Copy the saved request to paste it into a folder | |
 | **Paste request** | Paste the copied request or folder next to the current request | |
 | **Generate code** | Show the current request as code | |
-| **AI: new request from a description** | Draft a request, shown as a preview you accept | Ctrl+Shift+U |
+| **Saved examples** | Keep responses as named examples that document a request and feed the mock server. | |
+| **Cookie jar** | See, edit and clear the cookies kept for each domain. | |
+| **Folder workspaces** | Keep a collection as plain YAML files next to your code and share it through Git. | |
+| **Import** | Bring in Postman, Bruno, Insomnia, OpenAPI, HAR, WSDL, .http files and curl commands. | |
+| **Export** | Write a collection to Postman, Bruno, OpenAPI, HAR, .http files, Hurl, a curl script, Markdown, an HTML docs page or a Gostman backup. | |
+| **Share links** | Send a collection as an encrypted link or file, with no account. | |
+| **Environments** | Switch between sets of variables for local, staging and production. | |
+| **Proxy and certificates** | Use a proxy, client certificates and custom CA certificates. | |
+| **Checks** | Assert on status, headers, body and timing without writing code. | |
+| **Negative tests** | Send altered copies of saved requests and flag a 2xx for bad input, a 5xx, a stack trace or a reflected payload. | |
+| **API design** | Write an OpenAPI spec before the backend exists, with checks as you type, then generate requests, a mock and response checks from it. | |
+| **OpenAPI linter** | Check a spec for missing descriptions, examples and security. | |
+| **OpenAPI diff** | Compare two versions of an OpenAPI spec and list breaking changes in the app, or with gostman diff in CI. | |
+| **Run** | Run a folder in order with CSV, JSON or XLSX data files, parallel runs and HTML or JUnit reports. | |
+| **Flows** | Draw a sequence of requests with branches, retries and loops. | |
+| **Load test** | Send many requests at once and read latency percentiles and errors. | |
+| **Scan secrets** | Find tokens and passwords in a collection before you share it. | |
+| **Monitors** | Run a folder or a flow on a timer while the app is open, and keep pass rates, history and notifications. | |
+| **Agent activity** | See what coding agents did through gostman mcp: every call by session, the hosts they reached and what they saved, and which hosts are allowed and why. | |
+| **Mock server** | Serve saved examples or an OpenAPI spec locally, with a live request log. | |
+| **Capture proxy** | Forward traffic to an upstream, record it and turn it into requests. | |
+| **Git panel** | Diff, commit, push, branches, stash and history in the app. | |
+| **Explore features** | Search every feature, try it and read how it works | |
+| **What's new** | Features added in the latest version | |
+| **AI: new request from a description** | Draft a request, shown as a preview you accept | Ctrl+Shift+U (Alt+Shift+U on the web) |
 | **AI: generate checks** | Propose checks for the last response | |
 | **AI: write a script** | Propose a pre-request or post-response script | |
-| **AI: explain the response** | Explain a failure and suggest a fix | Ctrl+Shift+X |
+| **AI: explain the response** | Explain a failure and suggest a fix | Ctrl+Shift+X (Alt+Shift+X on the web) |
 | **AI: document this request** | Propose a description for the request | |
 | **AI: ask about the collection** | Find requests by describing them | |
-| **AI: requests from an API description** | Turn an API description into requests; OpenAPI documents use the built-in importer | |
+| **AI: requests from an API description** | OpenAPI documents use the built-in importer; other descriptions go to AI | |
+| **AI: mock examples for this request** | Propose example responses for the mock server from a description, an OpenAPI document or the last response | |
 | **Close tab** | Close the current tab | Ctrl+W (Alt+W on the web) |
 | **Close other tabs** | Keep only the current tab | Alt+Shift+W |
 | **Close saved tabs** | Close every tab without unsaved changes | Alt+Shift+S |
 | **Keep preview tab open** | Turn the preview tab into a regular tab | Alt+Shift+K |
-| **Reopen closed tab** | Bring back the tab you closed last | Ctrl+Shift+T |
-| **Toggle sidebar** | Show or hide collections and history; the button at the left of the header does the same | Ctrl+B |
-| **Keyboard shortcuts** | See every shortcut | Ctrl+/ |
+| **Reopen closed tab** | Bring back the tab you closed last | Ctrl+Shift+T (Alt+Shift+T on the web) |
+| **Toggle sidebar** | Show or hide collections and history | Ctrl+B |
+| **Search everywhere** | Search request names, URLs, bodies, history and open responses | |
+| **Show variable dependencies** | Draw which requests set and read each variable | |
+| **Use the Basic interface** | Show only collections, history, the request and the response | |
+| **Use the Full interface** | Show every tool, tab and status bar item | |
 | **New folder** | Create a folder at the top level | |
 | **Collapse all folders** | Close every folder in the sidebar | |
-| **Run requests** | Run the whole collection or one folder, with its checks and scripts | |
-| **Collection settings** | Headers, auth, variables and scripts of the current request's collection; see [Folder and collection settings](folder-settings.md) | |
-| **Settings for all collections** | Headers, auth, variables and scripts that apply to every collection; only in the app's own storage | |
-| **Request examples** | See the saved responses of the current request | |
-| **Mock server** | Serve saved examples on a local port | |
-| **Capture traffic** | Forward an app's calls to its API and save them as requests | |
-| **Manage environments** | Create environments and edit their variables, collection variables and globals | |
-| **Manage cookies** | See and delete stored cookies | |
-| **Scan for secrets** | Find credentials typed into requests before you share or commit them | |
-| **Preferences** | Theme, colours, fonts, text size, editor, layout and defaults | Ctrl+, (desktop app) |
-| **Network settings** | Proxy and certificates | |
-| **Import data** | Import Postman, Insomnia, Bruno, OpenAPI, HAR and other files | |
-| **Lint API spec** | Check the imported OpenAPI spec for problems | |
-| **Export data** | Export collections and environments | |
-| **Share collection** | Create an encrypted link or file, no account needed | |
-| **AI settings** | Turn AI on or off, provider, model and key; opens the AI section of Preferences | |
+| **Collection settings** | Headers, auth, variables and scripts of the current request's collection | |
+| **Settings for all collections** | Headers, auth, variables and scripts that apply to every collection | |
+| **Recently deleted** | Restore a request, folder or environment you deleted | |
 | **Clear history** | Delete every history entry | |
+| **Switch workspace** | Choose another folder, pinned or recent | Ctrl+Shift+O (desktop app) |
+| **Open folder** | Choose another folder, pinned or recent | |
+| **Open workspace: ...** | Switch to this workspace and keep the tabs of the current one | |
+| **Switch environment: ...** | Use this environment's variables | |
+| **Preferences** | Theme, colours, fonts, text size, editor, layout and defaults | Ctrl+, (desktop app) |
+| **AI settings** | Turn AI on or off, provider, model and key | |
+| **Keyboard shortcuts** | See every shortcut | Ctrl+/ |
 | **Show welcome** | Getting started steps, imports and shortcuts | |
 | **About Gostman** | Version, links and diagnostics | |
-| **Delete all data** | See what is deleted and what is kept, then confirm; see [Data](#data) | |
+| **Delete all data** | See what is deleted and what is kept, then confirm | |
 
-With no search text, the palette lists commands in this order: the request commands first, then **Load test this request** and the AI commands when they are available, the rest, the workspace and environment commands, and **Delete all data** last. The AI commands appear only while AI is on. The shortcuts above are the defaults on the desktop app. The web version uses different keys for some of them; see [Default shortcuts](#default-shortcuts). The AI commands are described in [AI features](ai.md). **Run requests**, **Load test this request** and **Scan for secrets** are described in [Running, load testing and scanning](runner-load-and-scan.md). **Manage cookies** and **Network settings** are described in [Secrets and network settings](secrets-and-network.md).
+The table follows the order of the palette's groups: **Request**, then the feature commands, **AI**, **Tabs and view**, **Collections**, **Workspaces and environments** and **App**, with **Delete all data** last. The AI commands appear only while AI is on. The shortcuts above are the defaults on the desktop app. The web version uses different keys for some of them; see [Default shortcuts](#default-shortcuts). The AI commands are described in [AI features](ai.md). **Run**, **Load test** and **Scan secrets** are described in [Running, load testing and scanning](runner-load-and-scan.md). **Cookie jar** and **Proxy and certificates** are described in [Secrets and network settings](secrets-and-network.md). **Collection settings** and **Settings for all collections** are described in [Folder and collection settings](folder-settings.md). **Delete all data** is described in [Data](#data).
 
 Some commands appear only when they apply:
 
-- **Load test this request** (description: `Send the current request many times at once and measure latency`) appears when load testing is available, which is not the case in the web version.
 - **Install app** (`Add Gostman to this device and open it in its own window`) appears when the browser can install Gostman as an app.
-- **Switch workspace** (`Choose another folder, pinned or recent`), **Open folder** and **Open workspace: ...** for each other known folder appear when folder workspaces are available. **Switch workspace** has the shortcut Ctrl+Shift+O.
-- **Switch environment: ...** appears once for each environment that is not the active one.
+- **Switch workspace** (`Choose another folder, pinned or recent`), **Open folder** (`Choose another folder, pinned or recent`) and **Open workspace: ...** (`Switch to this workspace and keep the tabs of the current one`) for each other known folder appear when folder workspaces are available. **Switch workspace** has the shortcut Ctrl+Shift+O.
+- **Switch environment: ...** (`Use this environment's variables`) appears once for each environment that is not the active one.
+- **Settings for all collections** appears when the collection is kept in the app's own storage, not in a workspace folder.
+- **Use the Basic interface** appears in Full and **Use the Full interface** appears in Basic.
 
 ## Preferences
 
