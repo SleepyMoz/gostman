@@ -29,6 +29,7 @@ const (
   gostman run <export.json | workspace folder | Bruno folder> [flags]
   gostman flow run <name | flow.yaml> [--workspace <folder | export.json>] [flags]
   gostman flow list [--workspace <folder | export.json>] [--json]
+  gostman list [flags] [folder | export.json]
   gostman history [workspace folder | export.json] [flags]
   gostman send [flags] <request>
   gostman send [flags] <METHOD> <url>
@@ -291,6 +292,15 @@ flow
   --oauth-token-env, --oauth-refresh-token-env
                         as for run
   --json                with list: print the flows as JSON
+
+list
+  Print the requests of a workspace folder, a Bruno collection folder or an
+  export file with their names, methods, URLs and ids, in run order. The
+  names work with --only, --folder and gostman send.
+
+  --folder <name|path>  list only this folder, for example auth or auth/tokens
+  --json                print the requests as JSON with id, name, folder,
+                        method, url and tags
 
 history
   Show the runs saved by --every and --record for a workspace folder (default:
@@ -761,6 +771,8 @@ func route(arguments []string, stdout, stderr *os.File) int {
 		return sendCommand(arguments[1:], stdout, stderr)
 	case "flow":
 		return flowCommand(arguments[1:], stdout, stderr)
+	case "list":
+		return listCommand(arguments[1:], stdout, stderr)
 	case "history":
 		return historyCommand(arguments[1:], stdout, stderr)
 	case "load":
