@@ -295,11 +295,11 @@ The response panel sits below the request. Drag its top edge to resize it and do
 
 ![A PNG image response shown in the Body tab of the response panel](../screenshots/response-image.webp)
 
-Before the first send the panel reads "No response yet". While a request runs it shows placeholder lines.
+Before the first send the panel reads "No response yet". While a request runs it shows the seconds since the send started, in tenths of a second (in whole seconds when the system asks for reduced motion), a **Cancel** button and placeholder lines. **Cancel** stops the request, which then shows the title "Request cancelled". The tooltip of the button shows its shortcut, Esc by default, which you can change in [Preferences, shortcuts and the command palette](preferences-and-shortcuts.md).
 
 ### Summary and toolbar
 
-The toolbar shows the status and, for a completed request, the duration in milliseconds and the size. Hover the timing for a breakdown. A request that got no response shows an error title instead: Invalid request, Script failed, Network error, Request timed out, Request cancelled, Address blocked or Folder not trusted. The Body tab then shows the message with an **Explain with AI** button when [AI](ai.md) is turned on; for Folder not trusted it offers **Trust this folder** instead.
+The toolbar shows the status and, for a completed request, the duration in milliseconds and the size. Hover the timing for a breakdown. A request that got no response shows an error title instead of the status: Invalid request, Script failed, Network error, Request timed out, Request cancelled, Address blocked, Folder not trusted, Not available in the web app or Relay problem. The Body tab shows the message under it, a hint when there is one, and the buttons that can help. See [When a request fails](#when-a-request-fails).
 
 The toolbar buttons are:
 
@@ -313,6 +313,24 @@ The toolbar buttons are:
 - Fullscreen
 
 Responses are limited to 50 MB in the desktop app, the CLI and the [local relay](cli.md#local-relay-for-the-web-app), and to 3 MB in the web app through the hosted proxy. A longer response is cut off at the limit, and the panel says so; the body shown, copied and saved is then only the first part.
+
+### When a request fails
+
+A request that got no response shows one of nine error titles. The Body tab shows the message under it, a hint when there is one, and the buttons below. **Explain with AI** appears only when [AI](ai.md) is turned on.
+
+| Error title | What it means | Buttons |
+| --- | --- | --- |
+| Invalid request | Gostman could not prepare the request, for example because a field holds a value it cannot use. | Explain with AI |
+| Script failed | A pre-request or post-response script stopped with an error. | Explain with AI |
+| Network error | The request did not reach the server, or the answer did not come back: a refused or closed connection, a name that does not resolve, or a certificate that failed verification. | Try again, plus Send again without certificate checks for a certificate error, plus Explain with AI |
+| Request timed out | The server did not answer within the timeout of the request. | Open Settings. A timeout the hosted relay capped at 30 seconds gets Use a local relay and Get the desktop app instead |
+| Request cancelled | You chose Cancel, or the request was stopped another way. | Explain with AI |
+| Address blocked | The relay or the host list of an agent refused the address, so nothing was sent. | Use a local relay, in the web app, and Get the desktop app |
+| Folder not trusted | The request needs a script, a file or your sign-in, and the folder is not trusted yet. | Trust this folder |
+| Not available in the web app | The request uses something only the desktop app can do, such as a file on disk or a local transport. | Get the desktop app |
+| Relay problem | The relay that sends requests for the web app did not answer. | Try again; on a local relay also Open relay settings and Switch to hosted relay; on the hosted relay also Use a local relay and Get the desktop app |
+
+**Send again without certificate checks** appears only for a certificate error, and only when the failed send had at most one hop, so a redirect chain does not qualify. It sends the request once more to that server with verification off, to show whether the server answers at all. It does not change the **Verify TLS certificates** setting of the request, and the response carries the notice "Sent without certificate checks, this once. The request still checks certificates." The next send checks certificates again.
 
 ### Earlier responses and comparing
 
