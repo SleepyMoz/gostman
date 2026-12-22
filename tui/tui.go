@@ -16,6 +16,7 @@ type Config struct {
 	AllowProtected bool
 	Editable       bool
 	TrustGit       bool
+	NoMouse        bool
 	Theme          string
 	Notice         string
 }
@@ -25,6 +26,10 @@ func Run(config Config) error {
 	if err != nil {
 		return err
 	}
-	_, err = tea.NewProgram(model, tea.WithAltScreen(), tea.WithMouseCellMotion()).Run()
+	options := []tea.ProgramOption{tea.WithAltScreen()}
+	if !config.NoMouse {
+		options = append(options, tea.WithMouseCellMotion())
+	}
+	_, err = tea.NewProgram(model, options...).Run()
 	return err
 }

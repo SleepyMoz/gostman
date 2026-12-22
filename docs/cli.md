@@ -207,7 +207,7 @@ gostman tui export.json
 
 The argument is a Gostman workspace folder, a Bruno or OpenCollection folder (the one with `opencollection.yml` or `bruno.json`) or an export file, and defaults to the current folder. In a Gostman workspace you can edit requests, and saving writes the YAML files of the workspace. A Bruno folder or an export file is read-only: you can browse and send its requests, but nothing is written to it. The Git tab shows "not a git repository" when the folder is not in a repository. Like an untrusted folder in the app, Git is read-only (status and diffs) until you start with `--trust`, because a repository can carry filters and hooks that run commands when you stage or commit.
 
-`--env name` picks the starting environment (default: the first one), `--theme name` picks a colour theme, `--trust` allows the Git tab to stage, discard, commit and sync, `--var` and `--var-from-env` set variables, and `--allow-protected` allows a protected environment. `--allow-files`, `--allow-aws-profiles`, `--secrets`, `--secrets-env-file` and the network flags `--cacert`, `--client-cert`, `--client-key`, `--client-cert-pass-env`, `--proxy`, `--noproxy`, `--resolve`, `-4` and `-6` work as for `run`; see [Flags for run and send](#flags-for-run-and-send).
+`--env name` picks the starting environment (default: the first one), `--theme name` picks a colour theme, `--trust` allows the Git tab to stage, discard, commit and sync, `--no-mouse` leaves the mouse to the terminal, `--var` and `--var-from-env` set variables, and `--allow-protected` allows a protected environment. `--allow-files`, `--allow-aws-profiles`, `--secrets`, `--secrets-env-file` and the network flags `--cacert`, `--client-cert`, `--client-key`, `--client-cert-pass-env`, `--proxy`, `--noproxy`, `--resolve`, `-4` and `-6` work as for `run`; see [Flags for run and send](#flags-for-run-and-send).
 
 Keys anywhere in the app:
 
@@ -251,7 +251,7 @@ In the response pane:
 
 Copying uses the system clipboard and also sends the text to the terminal (OSC 52), so it works over SSH in terminals that allow it. In the request pane, `{{variables}}` that resolve are coloured and the ones that do not are red.
 
-The mouse works too: the wheel scrolls the pane under the pointer, and a click focuses a pane, selects a request or opens a tab. While the mouse is on, hold `shift` to select text.
+The mouse works too: the wheel scrolls the pane under the pointer, and a click focuses a pane, selects a request or opens a tab. While the mouse is on, hold `shift` to select text. Start with `--no-mouse` to leave the mouse to the terminal, so text selection works without `shift`.
 
 Themes: `gostman` (default), `catppuccin-mocha`, `dracula`, `nord`, `gruvbox-dark`, `tokyo-night` and `mono`. Pick one with `--theme` or the `GOSTMAN_THEME` environment variable; with `NO_COLOR` set the app starts in `mono`. `T` cycles them, and the choice is not saved.
 

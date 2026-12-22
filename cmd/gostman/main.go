@@ -421,6 +421,8 @@ tui
   --env <name>          environment to start with (default: the first one)
   --trust               let the Git tab stage, commit and sync; without it Git is
                         read-only, as in an untrusted folder in the app
+  --no-mouse            leave the mouse to the terminal, so text selection works
+                        without holding shift
   --theme <name>        colour theme: gostman, catppuccin-mocha, dracula, nord,
                         gruvbox-dark, tokyo-night or mono (also GOSTMAN_THEME;
                         NO_COLOR starts mono); T switches theme in the app

@@ -599,6 +599,7 @@ func (a app) helpLines() []string {
 		"  T                 next theme (start with --theme or GOSTMAN_THEME; NO_COLOR starts mono)",
 		"  mouse             wheel scrolls the pane under the pointer, click focuses a pane, selects a row or opens a tab",
 		"                    shift+drag selects text while the mouse is on",
+		"                    start with --no-mouse to leave the mouse to the terminal",
 		"  / n N             search the response tab, jump to the next or previous match",
 		"  f                 filter the JSON body with a path: .items[0].name  .items[].id  .[\"a.b\"]  .data.users[-1]",
 		"  c s               copy the response body, save it to a file in the current directory",
