@@ -20,11 +20,12 @@ const (
 	NotifyOnFail   = "fail"
 	NotifyOnAlways = "always"
 
-	ShapeSlack    = "slack"
-	ShapeTeams    = "teams"
-	ShapeWorkflow = "workflow"
-	ShapeDiscord  = "discord"
-	ShapeJSON     = "json"
+	ShapeSlack      = "slack"
+	ShapeTeams      = "teams"
+	ShapeWorkflow   = "workflow"
+	ShapeDiscord    = "discord"
+	ShapeGoogleChat = "googlechat"
+	ShapeJSON       = "json"
 
 	notifyTimeout  = 10 * time.Second
 	listedFailures = 8
@@ -102,6 +103,8 @@ func ShapeOf(address string) string {
 	switch {
 	case host == "hooks.slack.com" || host == "hooks.slack-gov.com":
 		return ShapeSlack
+	case host == "chat.googleapis.com":
+		return ShapeGoogleChat
 	case strings.HasSuffix(host, ".webhook.office.com") || host == "outlook.office.com":
 		return ShapeTeams
 	case strings.HasSuffix(host, ".logic.azure.com") || strings.HasSuffix(host, ".powerplatform.com") || strings.HasSuffix(host, ".powerautomate.com"):
@@ -144,7 +147,7 @@ func (n Notice) Text() string {
 
 func (n Notice) Payload(shape string) any {
 	switch shape {
-	case ShapeSlack:
+	case ShapeSlack, ShapeGoogleChat:
 		return map[string]any{"text": n.Text()}
 	case ShapeDiscord:
 		return map[string]any{"content": n.Text()}

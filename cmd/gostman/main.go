@@ -257,11 +257,12 @@ run
                         default the last 10 per request, bodies up to 2 MB)
   --notify <url>        post a JSON summary to this address when a run fails.
                         Slack, Microsoft Teams (webhook and Workflows),
-                        and Discord webhook addresses get the message shape
-                        they expect; others get the JSON summary. The address
-                        is a secret and is never printed. With --every, one
-                        message is sent when a run starts failing and one when
-                        it passes again, not one per failing run
+                        Google Chat and Discord webhook addresses get the
+                        message shape they expect; others get the JSON
+                        summary. The address is a secret and is never printed.
+                        With --every, one message is sent when a run starts
+                        failing and one when it passes again, not one per
+                        failing run
   --notify-env <NAME>   read the --notify address from this environment
                         variable
   --notify-on <when>    fail (default) or always: also post passing runs
