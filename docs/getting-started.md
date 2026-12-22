@@ -18,7 +18,7 @@ Download the latest build from the [releases page](https://github.com/kunalgoesb
 | Windows | `Gostman-windows-amd64-user.exe` | Installer for you only. No administrator rights needed. Installs into your user profile with the same shortcuts and uninstaller, and updates itself without a prompt. It also installs the `gostman` command line, and can add it to your PATH. |
 | Windows | `Gostman-windows-amd64-portable.zip` | Portable, no installation: `Gostman.exe` and the `gostman` command line in a `cli` folder beside it. Unzip it anywhere you can write. |
 | Windows | `Gostman-windows-amd64-portable.exe` | The app alone as a single executable, no installation. |
-| Windows | `gostman-cli-windows-amd64.zip` | The `gostman` command line only. macOS and Linux archives are `gostman-cli-darwin-arm64.tar.gz`, `gostman-cli-darwin-amd64.tar.gz` and `gostman-cli-linux-amd64.tar.gz`. |
+| Windows | `gostman-cli-windows-amd64.zip` | The `gostman` command line only. Other command line archives are `gostman-cli-windows-arm64.zip`, `gostman-cli-darwin-arm64.tar.gz`, `gostman-cli-darwin-amd64.tar.gz`, `gostman-cli-linux-amd64.tar.gz` and `gostman-cli-linux-arm64.tar.gz`. |
 | macOS | `brew install --cask kunalgoesbyken/tap/gostman` | Homebrew. Intel and Apple Silicon. The cask removes the download quarantine, so Gostman opens without a warning. |
 | macOS | `Gostman-darwin-universal.dmg` | Intel and Apple Silicon. Drag Gostman to Applications, then see the first launch steps below. |
 | Linux | `Gostman-linux-x86_64.AppImage` | Any distribution. Run `chmod +x Gostman-linux-x86_64.AppImage`, then start it. Newer Ubuntu releases may need `libfuse2`. AppImage managers keep it up to date. |
@@ -70,7 +70,21 @@ On Windows, in PowerShell:
 irm https://gostman.com/install.ps1 | iex
 ```
 
-`install.sh` installs to `~/.local/bin`, or to `/usr/local/bin` when you run it as root, and tells you if that folder is not on your PATH. `install.ps1` installs to `%LOCALAPPDATA%\Programs\Gostman\cli`, the same folder the Windows installers use, and adds it to your user PATH. Set `GOSTMAN_VERSION` to install a version other than the latest, and `GOSTMAN_INSTALL_DIR` to choose the folder. To read a script first, open it at [gostman.com/install.sh](https://gostman.com/install.sh) or [gostman.com/install.ps1](https://gostman.com/install.ps1).
+`install.sh` installs to `~/.local/bin`, or to `/usr/local/bin` when you run it as root, and tells you if that folder is not on your PATH. `install.ps1` installs to `%LOCALAPPDATA%\Programs\Gostman\cli`, the same folder the Windows installers use, and adds it to your user PATH. Set `GOSTMAN_VERSION` to install a version other than the latest, and `GOSTMAN_INSTALL_DIR` to choose the folder. Set `GOSTMAN_BASE_URL` to download the archive and `SHA256SUMS` from another folder, such as a mirror or a test copy. In `install.ps1` only, `GOSTMAN_NO_PATH=1` leaves your user PATH alone and prints the folder to add yourself. Each script checks the archive against `SHA256SUMS` from the same base address.
+
+To install a pinned version, set `GOSTMAN_VERSION` for the shell that runs the script. On macOS and Linux:
+
+```bash
+curl -fsSL https://gostman.com/install.sh | GOSTMAN_VERSION=1.34.1 sh
+```
+
+On Windows, in PowerShell:
+
+```powershell
+$env:GOSTMAN_VERSION = '1.34.1'; irm https://gostman.com/install.ps1 | iex
+```
+
+To read a script first, open it at [gostman.com/install.sh](https://gostman.com/install.sh) or [gostman.com/install.ps1](https://gostman.com/install.ps1).
 
 With Homebrew, on macOS or on Linux with an Intel or AMD processor:
 
