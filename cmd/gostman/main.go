@@ -193,13 +193,13 @@ run
                         NO_PROXY, then the operating system's proxy
   --noproxy <hosts>     comma-separated hosts that skip --proxy; *.example.com
                         matches subdomains
-  --resolve <h:p:ip>   connect host:port to this address instead of resolving
+  --resolve <h:p:ip>    connect host:port to this address instead of resolving
                         it, like curl --resolve (repeatable; * for any port)
   -4, -6                connect over IPv4 only or IPv6 only
-                        These also apply to gRPC, OAuth 2 token requests and
-                        sendRequest in scripts. A workspace folder's
-                        gostman.yaml network section is applied first; these
-                        flags win over it.
+
+  -4 and -6 also apply to gRPC, OAuth 2 token requests and sendRequest in
+  scripts. A workspace folder's gostman.yaml network section is applied
+  first; these flags win over it.
   --oauth-token-env <NAME>
                         use this environment variable as the access token of
                         requests whose OAuth 2 grant needs a browser sign-in
@@ -354,9 +354,10 @@ load
   --reporter <format>   text or json (default text)
   --max-p95 <time>      exit 1 when the 95th percentile latency is higher
   --max-error-rate <p>  exit 1 when more than p percent fail, for example 1%
-                        Exit 1 also follows an interrupt and a run in which no
-                        request succeeded. Pre-request scripts and checks are
-                        not part of a load test; cookies are not shared.
+
+  Exit 1 also follows an interrupt and a run in which no request succeeded.
+  Pre-request scripts and checks are not part of a load test; cookies are
+  not shared.
 
 mcp
   Serve a workspace to a coding agent over the Model Context Protocol on
@@ -485,8 +486,6 @@ capture
   --workspace <folder>  save each new method and path as a request, with its
                         response as an example, in this workspace
   --folder <name>       top-level workspace folder to save into
-                        Authorization, Cookie and Proxy-Authorization request
-                        headers are never saved
   --rules <file>        apply capture rules from a YAML file: rewrite headers
                         and bodies, send a path to another host, answer from a
                         file, add delay, errors or resets, limit bandwidth
@@ -495,6 +494,9 @@ capture
                         answer reads must sit inside the rules file folder
   --har <file>          on exit, write the captured exchanges as a HAR 1.2 file;
                         Authorization, Cookie and Set-Cookie values show as ***
+
+  Authorization, Cookie and Proxy-Authorization request headers are never
+  saved.
 
   Rules with breakpoints need the desktop app and are refused here.
 
@@ -525,11 +527,12 @@ serve
   --host <name>         a name people reach the server by, such as
                         api-client.example.com (repeatable); localhost and IP
                         addresses always work, any other name is refused
-  --allow-private      let the proxy reach localhost and private network
+  --allow-private       let the proxy reach localhost and private network
                         addresses, which it refuses by default; for a server
                         inside a private network that only people you trust
                         can reach
-                        Responses are limited to 3 MB, requests to 30 seconds.
+
+  Responses are limited to 3 MB, requests to 30 seconds.
 
 scan
   Look for credentials typed into a Gostman workspace folder or a Gostman,
@@ -554,6 +557,7 @@ negative
   parameters. Findings: a 2xx where a rejection was expected, a 5xx, a stack
   trace or database error in the body, and a payload returned unchanged.
   Only localhost and the hosts named with --allow-host are contacted.
+
   --allow-host <host>   also send to this host (repeatable; a host name, an IP
                         address, a CIDR range or a *.domain pattern)
   --rate <n>            requests per second (default 5)
