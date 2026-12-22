@@ -164,27 +164,40 @@ func (d *Document) GenerateRequest(o *Operation) *Request {
 	request := &Request{Method: o.Method, Name: requestName(o), Tags: o.Tags}
 
 	path := o.Path
-	var query []string
-	var disabled, headers, vars []Row
+	var query, requiredCookies, optionalCookies []string
+	var disabledRows, headerRows, varRows []Row
 	for _, p := range params {
 		value := d.paramValue(p)
 		switch p.in {
 		case "path":
 			path = strings.ReplaceAll(path, "{"+p.name+"}", "{{"+p.name+"}}")
 			if value != "" {
-				vars = append(vars, Row{Key: p.name, Value: value, Enabled: true})
+				varRows = append(varRows, Row{Key: p.name, Value: value, Enabled: true})
 			}
 		case "query":
 			if p.required {
 				query = append(query, url.QueryEscape(p.name)+"="+url.QueryEscape(value))
 			} else {
-				disabled = append(disabled, Row{Key: p.name, Value: value})
+				disabledRows = append(disabledRows, Row{Key: p.name, Value: value})
 			}
 		case "header":
 			if !reservedHeaders[strings.ToLower(p.name)] {
-				headers = append(headers, Row{Key: p.name, Value: value, Enabled: p.required})
+				headerRows = append(headerRows, Row{Key: p.name, Value: value, Enabled: p.required})
+			}
+		case "cookie":
+			entry := p.name + "=" + value
+			if p.required {
+				requiredCookies = append(requiredCookies, entry)
+			} else {
+				optionalCookies = append(optionalCookies, entry)
 			}
 		}
+	}
+	if len(requiredCookies) > 0 {
+		headerRows = append(headerRows, Row{Key: "Cookie", Value: strings.Join(requiredCookies, "; "), Enabled: true})
+	}
+	if len(optionalCookies) > 0 {
+		headerRows = append(headerRows, Row{Key: "Cookie", Value: strings.Join(optionalCookies, "; "), Enabled: false})
 	}
 	for _, name := range placeholders(path) {
 		path = strings.ReplaceAll(path, "{"+name+"}", "{{"+name+"}}")
@@ -193,15 +206,15 @@ func (d *Document) GenerateRequest(o *Operation) *Request {
 	if len(query) > 0 {
 		request.URL += "?" + strings.Join(query, "&")
 	}
-	request.QueryParams = encodeRows(disabled)
-	request.Vars = encodeRows(vars)
+	request.QueryParams = encodeRows(disabledRows)
+	request.Vars = encodeRows(varRows)
 
 	body := d.requestBody(o, params)
 	request.Body, request.BodyType = body.text, body.kind
 	if body.contentType != "" {
-		headers = append(headers, Row{Key: "Content-Type", Value: body.contentType, Enabled: true})
+		headerRows = append(headerRows, Row{Key: "Content-Type", Value: body.contentType, Enabled: true})
 	}
-	request.Headers = encodeRows(headers)
+	request.Headers = encodeRows(headerRows)
 
 	auth, authNote := d.authFor(o)
 	request.Auth = auth
