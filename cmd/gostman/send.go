@@ -10,6 +10,7 @@ import (
 	"strings"
 
 	"github.com/kunalgoesbyken/gostman/agent"
+	"github.com/kunalgoesbyken/gostman/datafile"
 	"github.com/kunalgoesbyken/gostman/engine"
 	"github.com/kunalgoesbyken/gostman/kerberos"
 	"github.com/kunalgoesbyken/gostman/loader"
@@ -83,11 +84,52 @@ func (r *requestFlags) register(flags *flag.FlagSet) {
 	r.network = networkFlags(flags)
 }
 
+const maxDataFileBytes = 5 << 20
+
 func (r *requestFlags) finish() error {
 	if err := mergeSecretEnvFile(r.envFile, r.variables, r.secrets); err != nil {
 		return err
 	}
+	if err := r.resolveData(); err != nil {
+		return err
+	}
 	return r.network.check()
+}
+
+func (r *requestFlags) resolveData() error {
+	if !strings.HasPrefix(r.data, "@") {
+		return nil
+	}
+	if r.data == "@-" {
+		if isTerminal(os.Stdin) {
+			return errors.New("-d @- reads standard input: pipe a file into it")
+		}
+		content, err := io.ReadAll(io.LimitReader(os.Stdin, maxDataFileBytes+1))
+		if err != nil {
+			return fmt.Errorf("read standard input: %w", err)
+		}
+		if len(content) == 0 {
+			return errors.New("standard input is empty")
+		}
+		if len(content) > maxDataFileBytes {
+			return fmt.Errorf("the body from standard input is over the %d MB limit", maxDataFileBytes>>20)
+		}
+		r.data = string(content)
+		return nil
+	}
+	path := strings.TrimPrefix(r.data, "@")
+	content, err := datafile.ReadText(path)
+	if err != nil {
+		return fmt.Errorf("read --data file %q: %w", path, err)
+	}
+	if len(content) == 0 {
+		return fmt.Errorf("--data file %q is empty", path)
+	}
+	if len(content) > maxDataFileBytes {
+		return fmt.Errorf("--data file %q is over the %d MB limit", path, maxDataFileBytes>>20)
+	}
+	r.data = string(content)
+	return nil
 }
 
 func (r requestFlags) describesRequest() bool {

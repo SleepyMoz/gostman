@@ -315,7 +315,9 @@ send
   --oauth-token-env, --oauth-refresh-token-env
                         as for run
   -H, --header <name: value>  add a header to an unsaved request (repeatable)
-  -d, --data <body>     body of an unsaved request
+  -d, --data <body>     body of an unsaved request; @file reads it from a file
+                        and @- reads standard input, for example
+                        -d @body.json or cat body.json | ... -d @-
   --select <jsonpath>   print only this part of a JSON response body
   --max-body <bytes>    print at most this much of the body (default 8192)
   --include-headers     include the response headers in the summary
