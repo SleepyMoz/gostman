@@ -400,8 +400,44 @@ gostman lint openapi.yaml --reporter junit --fail-on warning
 ```
 
 - `--reporter text|json|junit`, `--fail-on error|warning|none` (default `error`).
-- `--config file` or a `.gostman/lint.yaml` in the current folder turns rules off or changes their severity under `rules:`.
+- `--config file` or a `.gostman/lint.yaml` in the current folder turns rules off or changes their severity under `rules:`. The file is read from the folder you run the command in, unless `--config` names another one. Each value is `error`, `warning`, `info` or `off`; an unknown rule name or value stops the command with a message.
 - The spec viewer has a **Lint** tab in the desktop and web apps.
+
+This is a `.gostman/lint.yaml` that turns one rule off and makes another an error:
+
+```yaml
+rules:
+  info-description: off
+  operation-summary: error
+```
+
+A rule not named in the file keeps its default severity. The 23 built-in rules are:
+
+| Rule | Default | What it checks |
+| --- | --- | --- |
+| `info-title` | error | `info.title` is present |
+| `info-version` | error | `info.version` is present |
+| `info-description` | info | `info.description` is present |
+| `servers-defined` | warning | the document says where the API is served (`servers` in OpenAPI 3, `host` in Swagger 2.0) |
+| `servers-https` | warning | servers use https, except localhost |
+| `paths-defined` | warning | the document defines paths |
+| `path-leading-slash` | error | every path starts with a slash |
+| `path-template-ambiguous` | error | no two paths differ only in parameter names |
+| `path-params-declared` | error | path parameters are declared exactly as the template uses them |
+| `operation-id-defined` | warning | every operation has an `operationId` |
+| `operation-id-unique` | error | `operationId` values are unique |
+| `operation-summary` | warning | every operation has a summary or description |
+| `operation-tags-declared` | warning | tags used by operations are declared |
+| `deprecated-description` | warning | deprecated operations explain why |
+| `operation-success-response` | error | every operation declares a 2xx response |
+| `operation-error-response` | warning | every operation declares a default or 4xx response |
+| `response-schema` | warning | responses with a body declare a schema |
+| `request-body-read-method` | warning | GET and DELETE operations have no request body |
+| `request-body-example` | info | request bodies have an example |
+| `security-scheme-defined` | error | security requirements name defined schemes |
+| `operation-security` | info | operations are covered by a security requirement when schemes exist |
+| `component-unused` | info | every reusable component is referenced |
+| `ref-valid` | error | every `$ref` points to something that exists |
 
 ## Comparing two OpenAPI specs
 
