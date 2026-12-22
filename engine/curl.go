@@ -148,11 +148,14 @@ func wordSet(text string) map[string]bool {
 }
 
 func ParseCurl(command string) (Request, error) {
-	tokens, err := splitCommand(command)
-	if err != nil {
-		return Request{}, err
+	entries := ParseCurlScript(command, 1)
+	if len(entries) == 0 {
+		return Request{}, locales.Errorf(locales.EngineCurlNotCurl, nil)
 	}
-	return parseCurlTokens(tokens)
+	if entries[0].Err != nil {
+		return Request{}, entries[0].Err
+	}
+	return entries[0].Request, nil
 }
 
 func parseCurlTokens(tokens []string) (Request, error) {

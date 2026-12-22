@@ -1,5 +1,8 @@
 const CURL_PROGRAMS = new Set(['curl', 'curl.exe'])
 const PROMPTS = ['$ ', '% ', '> ']
+// Mirrors commandWrappers in engine/curl_script.go.
+const COMMAND_WRAPPERS = new Set(['sudo', 'env', 'time', 'command', 'exec', 'nohup'])
+const ASSIGNMENT = /^[A-Za-z_][A-Za-z0-9_]*=/
 const BACKSLASH = '\\'
 const CONTINUATIONS = [BACKSLASH, '^', '`']
 const SINGLE = "'"
@@ -17,9 +20,21 @@ const withoutPrompt = (line) => {
   return prompt ? trimmed.slice(prompt.length).trimStart() : trimmed
 }
 
-const programName = (word) => word.slice(Math.max(word.lastIndexOf('/'), word.lastIndexOf(BACKSLASH)) + 1).toLowerCase()
+const programName = (word) => (word.includes('://') ? '' : word.slice(Math.max(word.lastIndexOf('/'), word.lastIndexOf(BACKSLASH)) + 1).toLowerCase())
 
-const startsCurl = (line) => CURL_PROGRAMS.has(programName(withoutPrompt(line).split(/\s/, 1)[0]))
+const commandIndex = (text) => {
+  const lines = text.replace(/\r\n/g, '\n').split('\n')
+  const at = lines.findIndex((line) => !/^\s*(?:#.*)?$/.test(line))
+  return at < 0 ? '' : lines[at]
+}
+
+const curlWord = (line) => {
+  const words = withoutPrompt(line).split(/\s+/).filter(Boolean)
+  while (words.length > 0 && (ASSIGNMENT.test(words[0]) || COMMAND_WRAPPERS.has(words[0]))) words.shift()
+  return words[0] || ''
+}
+
+const startsCurl = (text) => CURL_PROGRAMS.has(programName(curlWord(commandIndex(text))))
 
 const continues = (line) => CONTINUATIONS.some((mark) => line.trimEnd().endsWith(mark))
 
@@ -61,4 +76,4 @@ export const curlCommands = (text) => {
   return commands.map((command) => command.trimEnd())
 }
 
-export const isCurlPaste = (text) => startsCurl(text.trimStart().split('\n', 1)[0])
+export const isCurlPaste = (text) => startsCurl(text)

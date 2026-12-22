@@ -34,7 +34,7 @@ When the URL is a WebSocket address, the protocol list shows WebSocket (or Graph
 
 A curl command pasted into the address bar fills the method, URL, headers, body, basic auth, cookies and timeout. `--max-time 0` means no timeout, as it does in curl. Options with no counterpart, such as `-o` or `--proxy`, are ignored.
 
-- **Copy as cURL** from Chrome, Edge and Firefox pastes as it was copied, in the bash form and in the Windows (cmd) form with `^` escapes. The command may start with `curl`, `curl.exe` or a path to curl, and may span lines ending in `\`, `^` or a PowerShell backtick.
+- **Copy as cURL** from Chrome, Edge and Firefox pastes as it was copied, in the bash form and in the Windows (cmd) form with `^` escapes. The command may start with `curl`, `curl.exe` or a path to curl, and may span lines ending in `\`, `^` or a PowerShell backtick. Before the program name, a paste may have blank lines, `#` comment lines, a shell prompt, `NAME=value` assignments, and the wrapper words `sudo`, `env`, `time`, `command`, `exec` and `nohup`.
 - Short flags can be bundled: `-sX GET` and `-LfX POST` read each letter on its own, and every curl option that takes a value is known, so its value never ends up in the URL.
 - The method is the one given with `-X`. Without it, `-d`, `--data*`, `--json` and `-F` make a POST even with an empty value, `-T` a PUT, and `-G` a GET with the data moved into the query.
 
