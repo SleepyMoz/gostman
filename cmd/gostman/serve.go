@@ -1,6 +1,7 @@
 package main
 
 import (
+	"errors"
 	"flag"
 	"fmt"
 	"io"
@@ -37,7 +38,7 @@ func (h *hostFlags) String() string {
 func (h *hostFlags) Set(value string) error {
 	name := strings.ToLower(strings.TrimSpace(value))
 	if name == "" || strings.ContainsAny(name, "/:") {
-		return fmt.Errorf("--host %q is not a host name; give a name such as api-client.example.com", value)
+		return errors.New("not a host name; give a name such as api-client.example.com")
 	}
 	*h = append(*h, name)
 	return nil

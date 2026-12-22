@@ -48,7 +48,7 @@ func parseFuzzing(arguments []string) (fuzzing, error) {
 	flags.IntVar(&parsed.perOperation, "per-operation", fuzz.DefaultPerOperation, "")
 	flags.Float64Var(&parsed.rate, "rate", fuzz.DefaultRate, "")
 	flags.IntVar(&parsed.maxRequests, "max", fuzz.DefaultRequests, "")
-	flags.DurationVar(&parsed.timeout, "timeout", fuzz.DefaultTimeout, "")
+	durationFlag(flags, &parsed.timeout, "timeout", fuzz.DefaultTimeout)
 	flags.StringVar(&parsed.failOn, "fail-on", "medium", "")
 	flags.StringVar(&parsed.reporter, "reporter", report.FormatText, "")
 	parsed.network = networkFlags(flags)

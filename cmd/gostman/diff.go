@@ -29,7 +29,7 @@ func parseComparing(arguments []string) (comparing, error) {
 	flags.SetOutput(io.Discard)
 	flags.BoolVar(&parsed.asJSON, "json", false, "")
 	flags.StringVar(&parsed.failOn, "fail-on", diff.FailNone, "")
-	flags.DurationVar(&parsed.timeout, "timeout", diffTimeout, "")
+	durationFlag(flags, &parsed.timeout, "timeout", diffTimeout)
 	positional, err := parseInterspersed(flags, arguments)
 	if err != nil {
 		return parsed, err

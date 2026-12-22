@@ -1,6 +1,7 @@
 package main
 
 import (
+	"errors"
 	"flag"
 	"fmt"
 	"os"
@@ -16,9 +17,12 @@ func (f fromEnvironment) String() string {
 }
 
 func (f fromEnvironment) Set(name string) error {
+	if name == "" {
+		return errors.New("give the name of an environment variable, such as API_TOKEN")
+	}
 	value, found := os.LookupEnv(name)
-	if !found || name == "" {
-		return fmt.Errorf("the environment variable %q is not set", name)
+	if !found {
+		return fmt.Errorf("the environment variable %q is not set; export it before running gostman, or in CI add it to the env: block of the step", name)
 	}
 	f.values[name] = value
 	f.names[name] = true

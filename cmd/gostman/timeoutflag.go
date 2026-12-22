@@ -2,6 +2,7 @@ package main
 
 import (
 	"errors"
+	"flag"
 	"strconv"
 	"strings"
 	"time"
@@ -10,6 +11,18 @@ import (
 )
 
 const noTimeoutWord = "none"
+
+func durationFlag(flags *flag.FlagSet, target *time.Duration, name string, value time.Duration) {
+	*target = value
+	flags.Func(name, "", func(text string) error {
+		parsed, err := time.ParseDuration(strings.TrimSpace(text))
+		if err != nil {
+			return errors.New("give a duration with a unit, such as 30s, 5m or 1h")
+		}
+		*target = parsed
+		return nil
+	})
+}
 
 type timeoutFlag int
 

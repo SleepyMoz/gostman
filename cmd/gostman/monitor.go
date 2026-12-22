@@ -36,7 +36,7 @@ type monitorFlags struct {
 }
 
 func (m *monitorFlags) register(flags *flag.FlagSet) {
-	flags.DurationVar(&m.every, "every", 0, "")
+	durationFlag(flags, &m.every, "every", 0)
 	flags.IntVar(&m.times, "times", 0, "")
 	flags.BoolVar(&m.untilFail, "until-fail", false, "")
 	flags.BoolVar(&m.record, "record", false, "")

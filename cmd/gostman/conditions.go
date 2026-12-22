@@ -23,7 +23,7 @@ func (s *seedFlag) String() string {
 func (s *seedFlag) Set(text string) error {
 	value, err := strconv.ParseUint(text, 10, 64)
 	if err != nil {
-		return errors.New("--seed takes a whole number, zero or more")
+		return errors.New("give a whole number, zero or more")
 	}
 	s.value, s.given = value, true
 	return nil
