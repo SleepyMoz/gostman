@@ -1,9 +1,11 @@
 package locales
 
 const (
+	ScanAnthropicApiKey        Code = "scanMessages.anthropicApiKey"
 	ScanAuthLiteral            Code = "scanMessages.authLiteral"
 	ScanAwsAccessKeyId         Code = "scanMessages.awsAccessKeyId"
 	ScanBearerLiteral          Code = "scanMessages.bearerLiteral"
+	ScanDigitaloceanToken      Code = "scanMessages.digitaloceanToken"
 	ScanGithubFineGrainedToken Code = "scanMessages.githubFineGrainedToken"
 	ScanGithubToken            Code = "scanMessages.githubToken"
 	ScanGitlabToken            Code = "scanMessages.gitlabToken"
@@ -12,8 +14,10 @@ const (
 	ScanHighEntropyValue       Code = "scanMessages.highEntropyValue"
 	ScanHuggingfaceToken       Code = "scanMessages.huggingfaceToken"
 	ScanJwt                    Code = "scanMessages.jwt"
+	ScanLinearApiKey           Code = "scanMessages.linearApiKey"
 	ScanNpmToken               Code = "scanMessages.npmToken"
 	ScanOpenaiApiKey           Code = "scanMessages.openaiApiKey"
+	ScanPostmanApiKey          Code = "scanMessages.postmanApiKey"
 	ScanPrivateKeyBlock        Code = "scanMessages.privateKeyBlock"
 	ScanPypiToken              Code = "scanMessages.pypiToken"
 	ScanSendgridApiKey         Code = "scanMessages.sendgridApiKey"

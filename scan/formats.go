@@ -74,6 +74,7 @@ var formatRules = map[string]rule{
 	"gitlab-token":              {Severity: High, Reason: said(locales.ScanGitlabToken)},
 	"slack-token":               {Severity: High, Reason: said(locales.ScanSlackToken)},
 	"stripe-live-key":           {Severity: High, Reason: said(locales.ScanStripeLiveKey)},
+	"anthropic-api-key":         {Severity: High, Reason: said(locales.ScanAnthropicApiKey)},
 	"openai-api-key":            {Severity: High, Reason: said(locales.ScanOpenaiApiKey)},
 	"openai-project-key":        {Severity: High, Reason: said(locales.ScanOpenaiApiKey)},
 	"sendgrid-api-key":          {Severity: High, Reason: said(locales.ScanSendgridApiKey)},
@@ -83,6 +84,9 @@ var formatRules = map[string]rule{
 	"google-api-key":            {Severity: Medium, Reason: said(locales.ScanGoogleApiKey)},
 	"npm-token":                 {Severity: High, Reason: said(locales.ScanNpmToken)},
 	"pypi-token":                {Severity: High, Reason: said(locales.ScanPypiToken)},
+	"postman-api-key":           {Severity: High, Reason: said(locales.ScanPostmanApiKey)},
+	"digitalocean-token":        {Severity: High, Reason: said(locales.ScanDigitaloceanToken)},
+	"linear-api-key":            {Severity: High, Reason: said(locales.ScanLinearApiKey)},
 	"jwt":                       {Severity: Medium, Reason: said(locales.ScanJwt)},
 }
 
