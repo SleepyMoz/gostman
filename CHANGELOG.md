@@ -69,6 +69,7 @@ All notable changes to Gostman are listed here, following [Keep a Changelog](htt
 
 ### Added
 
+- `gostman import -` reads the collection, spec or curl command from standard input, so a download or a paste can go straight into a workspace: `curl -s https://example.com/openapi.json | gostman import - --out api`. In a terminal it stops and asks for piped input. ([#166](https://github.com/kunalgoesbyken/gostman/issues/166))
 - **Preferences**, **Updates** shows the version of the `gostman` command next to the app and says when it is older, and the status bar shows a notice. ([#127](https://github.com/kunalgoesbyken/gostman/issues/127))
 - `gostman version`, `gostman mcp` and `gostman tui` warn when the command is older than the Gostman app beside it, and a running `gostman mcp` tells the agent to restart after its file was replaced. ([#127](https://github.com/kunalgoesbyken/gostman/issues/127))
 - `gostman mcp` has three new tools: `list_flows`, `run_flow` and `history`. An agent can list the saved flows, run one with the same host list, secret masking and protected-environment rules as `run_folder`, and see the calls the session sent.
