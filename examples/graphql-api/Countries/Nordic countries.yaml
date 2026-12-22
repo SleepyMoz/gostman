@@ -1,0 +1,36 @@
+id: req-nordic-countries
+name: Nordic countries
+description: A GraphQL query with no variables that asks for the Nordic countries and checks a field of the response.
+order: 1
+method: GRAPHQL
+url: "{{baseUrl}}/"
+graphqlQuery: |
+  query NordicCountries {
+    countries(filter: { code: { in: ["SE", "NO", "DK"] } }) {
+      code
+      name
+      capital
+    }
+  }
+assertions:
+  - expression: res.status
+    operator: eq
+    value: "200"
+  - expression: res.body.data.countries
+    operator: isArray
+  - expression: res.body.data.countries[2].name
+    operator: eq
+    value: Sweden
+examples: |
+  [
+    {
+      "id": "example-nordic-countries",
+      "name": "Nordic countries",
+      "status": 200,
+      "headers": [{ "key": "Content-Type", "value": "application/json" }],
+      "body": "{\n  \"data\": {\n    \"countries\": [\n      { \"code\": \"DK\", \"capital\": \"Copenhagen\", \"name\": \"Denmark\" },\n      { \"code\": \"NO\", \"capital\": \"Oslo\", \"name\": \"Norway\" },\n      { \"code\": \"SE\", \"capital\": \"Stockholm\", \"name\": \"Sweden\" }\n    ]\n  }\n}",
+      "bodyEncoding": "utf8",
+      "contentType": "application/json",
+      "isDefault": true
+    }
+  ]

@@ -1,0 +1,35 @@
+id: req-unknown-field
+name: Unknown field
+description: Asks for a field the schema does not have. The check expects an errors array instead of data.
+order: 3
+method: GRAPHQL
+url: "{{baseUrl}}/"
+graphqlQuery: |
+  query CountryWithUnknownField {
+    country(code: "SE") {
+      code
+      capitalX
+    }
+  }
+assertions:
+  - expression: res.status
+    operator: eq
+    value: "200"
+  - expression: res.body.errors
+    operator: isArray
+  - expression: res.body.errors[0].message
+    operator: contains
+    value: Cannot query field
+examples: |
+  [
+    {
+      "id": "example-unknown-field",
+      "name": "Validation error",
+      "status": 200,
+      "headers": [{ "key": "Content-Type", "value": "application/json" }],
+      "body": "{\n  \"errors\": [\n    {\n      \"message\": \"Cannot query field \\\"capitalX\\\" on type \\\"Country\\\". Did you mean \\\"capital\\\"?\",\n      \"locations\": [{ \"line\": 4, \"column\": 5 }],\n      \"extensions\": { \"code\": \"GRAPHQL_VALIDATION_FAILED\" }\n    }\n  ]\n}",
+      "bodyEncoding": "utf8",
+      "contentType": "application/json",
+      "isDefault": true
+    }
+  ]

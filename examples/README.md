@@ -6,6 +6,7 @@ Each folder here is a Gostman workspace: plain YAML files you can open in the de
 | --- | --- |
 | [`todo-api`](todo-api) | Folder headers, two environments, chaining one response into the next request, assertions that compare against variables, a saved example on every request for the mock server, a data file, and a flow that retries, loops over a list and fails with its own message. Calls [JSONPlaceholder](https://jsonplaceholder.typicode.com), or the mock with the `Mock` environment. |
 | [`auth-and-secrets`](auth-and-secrets) | Auth set once on a folder and inherited by its requests, a request with its own auth, a request that expects a 401, secrets passed at run time instead of stored in the files, and a post-response script that fails the run when a secret is missing. Calls [httpbin](https://httpbin.org). |
+| [`graphql-api`](graphql-api) | GraphQL requests: a query with no variables, a query with a variable in the Variables (JSON) section, and a query that asks for a field the schema does not have, with checks on the data and on the errors array. Calls [Countries](https://countries.trevorblades.com). |
 
 ## Run them
 
@@ -20,6 +21,8 @@ gostman run examples/todo-api --env Mock    # in a second terminal, while the mo
 
 API_TOKEN=any-token PASSWORD=any-password \
   gostman run examples/auth-and-secrets --env Public --var-from-env API_TOKEN --var-from-env PASSWORD
+
+gostman run examples/graphql-api --env Public
 ```
 
 On Windows PowerShell, set the variables first with `$env:API_TOKEN = "any-token"` and `$env:PASSWORD = "any-password"`.
@@ -43,6 +46,12 @@ todo-api/
   Todos/List todos.yaml     one file per request
   todos.csv                 a data file for gostman run --data
   flows/check-todos.yaml    a flow: list, open the first three, create one
+
+graphql-api/
+  gostman.yaml              marks the folder as a workspace
+  environments/Public.yaml  variables for the Public environment
+  Countries/folder.yaml     folder settings
+  Countries/*.yaml          one file per request, each with a GraphQL query
 ```
 
 The folder layout is described in [Folders, mock server and capture](../docs/workspaces-and-mock.md).

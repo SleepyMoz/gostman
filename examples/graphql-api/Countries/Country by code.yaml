@@ -1,0 +1,41 @@
+id: req-country-by-code
+name: Country by code
+description: A GraphQL query with a variable. The code variable is sent in the Variables (JSON) section.
+order: 2
+method: GRAPHQL
+url: "{{baseUrl}}/"
+graphqlQuery: |
+  query Country($code: ID!) {
+    country(code: $code) {
+      code
+      name
+      capital
+    }
+  }
+graphqlVariables: |
+  {
+    "code": "SE"
+  }
+assertions:
+  - expression: res.status
+    operator: eq
+    value: "200"
+  - expression: res.body.data.country.name
+    operator: eq
+    value: Sweden
+  - expression: res.body.data.country.capital
+    operator: eq
+    value: Stockholm
+examples: |
+  [
+    {
+      "id": "example-country-by-code",
+      "name": "Sweden",
+      "status": 200,
+      "headers": [{ "key": "Content-Type", "value": "application/json" }],
+      "body": "{\n  \"data\": {\n    \"country\": {\n      \"code\": \"SE\",\n      \"name\": \"Sweden\",\n      \"capital\": \"Stockholm\"\n    }\n  }\n}",
+      "bodyEncoding": "utf8",
+      "contentType": "application/json",
+      "isDefault": true
+    }
+  ]
