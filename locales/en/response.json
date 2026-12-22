@@ -127,6 +127,7 @@
       "compareTitle": "Compare responses",
       "compareParts": "Compare",
       "comparedWith": "compared with",
+      "identical": "These responses are the same in this part.",
       "bodyPart": "Body",
       "headersPart": "Headers",
       "requestPart": "Request sent",

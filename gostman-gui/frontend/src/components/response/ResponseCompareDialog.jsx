@@ -18,6 +18,8 @@ const FIRST_PART = Object.keys(COMPARE_PARTS)[0]
 export function ResponseCompareDialog({ earlier, latest, onClose }) {
   const [partName, setPartName] = useState(FIRST_PART)
   const part = COMPARE_PARTS[partName]
+  const original = part.text(earlier)
+  const modified = part.text(latest)
 
   return (
     <Dialog label={TEXT.compareTitle} size="lg" floating={COMPARE_WINDOW} onClose={onClose}>
@@ -30,11 +32,15 @@ export function ResponseCompareDialog({ earlier, latest, onClose }) {
         </span>
       </DialogHeader>
       <DialogBody className="min-h-0 flex-1 p-0">
-        <CodeDiff
-          original={part.text(earlier)}
-          modified={part.text(latest)}
-          language={part.language(latest)}
-        />
+        {original === modified ? (
+          <p className="px-3 py-2 text-xs text-muted-foreground">{TEXT.identical}</p>
+        ) : (
+          <CodeDiff
+            original={original}
+            modified={modified}
+            language={part.language(latest)}
+          />
+        )}
       </DialogBody>
     </Dialog>
   )
