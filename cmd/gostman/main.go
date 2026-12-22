@@ -304,14 +304,16 @@ send
   <METHOD> <url>        a request that is not saved
   --workspace <path>    workspace folder or export file (default: the current
                         folder when it is a workspace)
-  --env, --allow-protected, --var, --var-from-env, --env-file, --timeout,
-  --insecure, --allow-files, --allow-aws-profiles
+  --env, --allow-protected, --var, --var-from-env, --env-file, --secrets,
+  --secrets-env-file, --timeout, --insecure, --allow-files,
+  --allow-aws-profiles
                         as for run
   --network, --latency, --down, --up, --drop-rate, --seed
                         as for run; the JSON summary gets a simulated object
                         with the conditions, the delay they added and the seed
   --cacert, --client-cert, --client-key, --client-cert-pass-env, --proxy,
-  --noproxy             as for run
+  --noproxy, --resolve, -4, -6
+                        as for run
   --oauth-token-env, --oauth-refresh-token-env
                         as for run
   -H, --header <name: value>  add a header to an unsaved request (repeatable)
@@ -345,12 +347,17 @@ load
   --requests <n>        stop after n requests (at most 1000000)
   --rps <n>             cap the total requests per second
   --ramp <time>         start the workers one after another over this time
+  --stages <list>       duration:workers pairs such as 10s:5,30s:20,10s:0;
+                        they replace --concurrency, --duration and --ramp
+  --threshold <expr>    pass or fail limit such as p95<300 or errors<1%
+                        (repeatable)
   --fail-status <code>  count this status and above as failed (default 500)
-  --env, --var, --var-from-env, --env-file, --timeout, --insecure,
-  --allow-files, --allow-aws-profiles
+  --env, --var, --var-from-env, --env-file, --secrets, --secrets-env-file,
+  --timeout, --insecure, --allow-files, --allow-aws-profiles
                         as for send
   --cacert, --client-cert, --client-key, --client-cert-pass-env, --proxy,
-  --noproxy             as for run
+  --noproxy, --resolve, -4, -6
+                        as for run
   --reporter <format>   text or json (default text)
   --max-p95 <time>      exit 1 when the 95th percentile latency is higher
   --max-error-rate <p>  exit 1 when more than p percent fail, for example 1%
