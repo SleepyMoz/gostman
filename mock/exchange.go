@@ -3,6 +3,7 @@ package mock
 import (
 	"bytes"
 	"encoding/json"
+	"mime"
 	"net/http"
 	"net/url"
 	"strconv"
@@ -20,14 +21,19 @@ const (
 	scopeParams = "params"
 	scopeQuery  = "query"
 	scopeHeader = "header"
+	scopePath   = "path"
+	scopeCookie = "cookie"
 	scopeMethod = "method"
 	scopeBody   = "body"
 	bodyJSON    = "json"
 	bodyText    = "text"
+	bodyForm    = "form"
+	formMedia   = "application/x-www-form-urlencoded"
 )
 
 type exchange struct {
 	method   string
+	path     string
 	parts    []string
 	query    url.Values
 	header   http.Header
@@ -41,6 +47,7 @@ type exchange struct {
 func newExchange(r *http.Request, body []byte) *exchange {
 	return &exchange{
 		method: r.Method,
+		path:   r.URL.Path,
 		parts:  requestParts(r.URL),
 		query:  r.URL.Query(),
 		header: r.Header,
@@ -68,6 +75,10 @@ func (e *exchange) lookup(name string) string {
 		return e.query.Get(key)
 	case scopeHeader:
 		return e.header.Get(key)
+	case scopePath:
+		return e.path
+	case scopeCookie:
+		return e.cookieValue(key)
 	case scopeMethod:
 		return e.method
 	case scopeBody:
@@ -76,19 +87,46 @@ func (e *exchange) lookup(name string) string {
 	return ""
 }
 
+func (e *exchange) cookieValue(name string) string {
+	cookies, err := http.ParseCookie(e.header.Get("Cookie"))
+	if err != nil {
+		return ""
+	}
+	for _, cookie := range cookies {
+		if cookie.Name == name {
+			return cookie.Value
+		}
+	}
+	return ""
+}
+
 func (e *exchange) bodyValue(key string) string {
 	format, path, _ := strings.Cut(key, stepSeparator)
-	if format == bodyText {
+	switch format {
+	case bodyText:
 		return string(e.body)
+	case bodyForm:
+		return e.formValue(path)
+	case bodyJSON:
+		value, ok := e.jsonValue(path)
+		if !ok {
+			return ""
+		}
+		return textOf(value)
 	}
-	if format != bodyJSON {
+	return ""
+}
+
+func (e *exchange) formValue(name string) string {
+	mediaType, _, err := mime.ParseMediaType(e.header.Get("Content-Type"))
+	if err != nil || mediaType != formMedia {
 		return ""
 	}
-	value, ok := e.jsonValue(path)
-	if !ok {
+	values, err := url.ParseQuery(string(e.body))
+	if err != nil {
 		return ""
 	}
-	return textOf(value)
+	return values.Get(name)
 }
 
 func (e *exchange) jsonValue(path string) (any, bool) {
