@@ -217,6 +217,9 @@ func (a app) handleKey(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 		return a, a.quit()
 	}
 	if a.tooSmall() {
+		if key == "q" {
+			return a, a.quit()
+		}
 		return a, nil
 	}
 	if a.overlay != nil {
@@ -496,7 +499,12 @@ func (a app) View() string {
 		return ""
 	}
 	if a.tooSmall() {
-		return block([]string{"terminal too small"}, a.width, a.height)
+		return block([]string{
+			"terminal too small",
+			fmt.Sprintf("now %d x %d", a.width, a.height),
+			fmt.Sprintf("needs %d x %d", minWidth, minHeight),
+			"q or ctrl+c quits",
+		}, a.width, a.height)
 	}
 	body := a.withOverlay(a.body())
 	return lipgloss.JoinVertical(lipgloss.Left, a.header(), body, a.footer())
