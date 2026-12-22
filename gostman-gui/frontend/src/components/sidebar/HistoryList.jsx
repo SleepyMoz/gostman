@@ -7,6 +7,7 @@ import { SegmentedControl } from "../ui/segmented"
 import { Select } from "../ui/select"
 import { VirtualList, scrollIndexIntoView } from "../ui/VirtualList"
 import { FeatureEmpty } from "../features/FeatureEmpty"
+import { EmptyState } from "../ui/emptyState"
 import { RowMenuButton, menuOpener, rowMenuItems } from "./HistoryRowMenu"
 import { JournalList } from "../response/JournalList"
 import { MethodTag } from "../request/MethodTag"
@@ -203,6 +204,7 @@ export const HistoryList = memo(function HistoryList({ entries, folders, actions
   const [menu, setMenu] = useState(null)
   const [journalLimit, setJournalLimit] = useState(JOURNAL_PAGE)
   const [pendingFocus, setPendingFocus] = useState(null)
+  const [clearFocus, setClearFocus] = useState(false)
   const listRef = useRef(null)
   const scrollRef = useRef(null)
   const { historyView } = usePreferences()
@@ -261,6 +263,18 @@ export const HistoryList = memo(function HistoryList({ entries, folders, actions
     setPendingFocus(shown.length)
     setJournalLimit(journalLimit + JOURNAL_PAGE)
   }
+
+  const clearFilters = () => {
+    setQuery("")
+    setFilters(NO_FILTERS)
+    setClearFocus(true)
+  }
+
+  useLayoutEffect(() => {
+    if (!clearFocus) return
+    setClearFocus(false)
+    focusPane(PANE_SIDEBAR)
+  }, [clearFocus])
 
   useLayoutEffect(() => {
     if (pendingFocus === null) return
@@ -337,14 +351,21 @@ export const HistoryList = memo(function HistoryList({ entries, folders, actions
       )}
 
       <div className={cn("min-h-0 flex-1", !isVirtual && "overflow-y-auto")}>
-        {foundCount === 0 && (
-          <FeatureEmpty
-            surface={isSearching ? undefined : "history"}
-            icon={isSearching ? Search : Clock}
-            title={isSearching ? TREE_TEXT.noResultsTitle : HISTORY_TEXT.emptyTitle}
-            description={isSearching ? HISTORY_TEXT.noMatches : HISTORY_TEXT.emptyDescription}
+        {foundCount === 0 && (isSearching ? (
+          <EmptyState
+            icon={Search}
+            title={TREE_TEXT.noResultsTitle}
+            description={HISTORY_TEXT.noMatches}
+            action={<Button size="sm" variant="outline" onClick={clearFilters}>{HISTORY_TEXT.calls.clearFilters}</Button>}
           />
-        )}
+        ) : (
+          <FeatureEmpty
+            surface="history"
+            icon={Clock}
+            title={HISTORY_TEXT.emptyTitle}
+            description={HISTORY_TEXT.emptyDescription}
+          />
+        ))}
         {foundCount > 0 && isJournal && (
           <ul ref={listRef} aria-label={SIDEBAR_TEXT.history} onKeyDown={(event) => { undoOnKey(event); moveFocus(event, ENTRY_KEYS) }} className="py-1">
             <JournalList days={shownDays} tabStop={tabStop} menuId={menuTarget?.id} {...rowProps} />
