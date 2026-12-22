@@ -1,0 +1,7 @@
+id: folder-countries
+name: Countries
+description: GraphQL requests sent to the Countries API. The folder sets the Accept header for every request inside it.
+order: 1
+headers:
+  - key: Accept
+    value: application/json

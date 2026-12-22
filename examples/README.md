@@ -6,6 +6,7 @@ Each folder here is a Gostman workspace: plain YAML files you can open in the de
 | --- | --- |
 | [`todo-api`](todo-api) | Folder headers, two environments, chaining one response into the next request, assertions that compare against variables, a saved example on every request for the mock server, a data file, and a flow that retries, loops over a list and fails with its own message. Calls [JSONPlaceholder](https://jsonplaceholder.typicode.com), or the mock with the `Mock` environment. |
 | [`auth-and-secrets`](auth-and-secrets) | Auth set once on a folder and inherited by its requests, a request with its own auth, a request that expects a 401, secrets passed at run time instead of stored in the files, and a post-response script that fails the run when a secret is missing. Calls [httpbin](https://httpbin.org). |
+| [`graphql-api`](graphql-api) | GraphQL queries sent as POST requests with a JSON body: a query with no variables, a query that takes a country code from a GraphQL variable, and a request that asks for a field that does not exist and checks for the `errors` array. Every request has assertions and a saved example response. Calls the public [Countries](https://countries.trevorblades.com) GraphQL API. |
 
 ## Run them
 
@@ -13,6 +14,7 @@ Install the command line first (see [Getting started](../docs/getting-started.md
 
 ```bash
 gostman run examples/todo-api --env Public
+gostman run examples/graphql-api --env Public
 gostman run examples/todo-api --env Public --data examples/todo-api/todos.csv --only "Todos/Create a todo"
 gostman flow run "Check todos" --workspace examples/todo-api --env Public
 gostman mock examples/todo-api --port 4010

@@ -1,0 +1,5 @@
+id: env-public
+name: Public
+order: 1
+variables:
+  baseUrl: https://countries.trevorblades.com
